@@ -80,8 +80,54 @@ body {
     filter: drop-shadow(0 0 30px rgba(25, 81, 10, 0.4)); 
 }
 
+/* --- Intro: ensamblaje del logo al cargar la portada ---
+   html.intro la pone un script en <head> (solo si no hay movimiento
+   reducido). script.js dibuja el video sobre .hero-intro y va añadiendo
+   intro-text e intro-done. Al terminar, todo queda igual que sin intro. */
+.hero-mark { position: relative; display: inline-block; }
+
+.hero-intro {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 0 30px rgba(25, 81, 10, 0.4));
+    transition: opacity 0.25s linear;
+}
+
+html.intro .brand-wrapper { animation: none; }
+html.intro .hero-logo { opacity: 0; }
+
+html.intro .title-container,
+html.intro .tagline-bytes,
+html.intro .scroll-indicator {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.intro .tagline-bytes { transition-delay: 0.15s; }
+html.intro .scroll-indicator { transition-delay: 0.3s; }
+
+html.intro.intro-text .title-container,
+html.intro.intro-text .tagline-bytes,
+html.intro.intro-text .scroll-indicator,
+html.intro.intro-done .title-container,
+html.intro.intro-done .tagline-bytes,
+html.intro.intro-done .scroll-indicator { opacity: 1; transform: none; }
+
+html.intro.intro-done .hero-logo { opacity: 1; }
+html.intro.intro-done .hero-intro { opacity: 0; }
+
+/* Red de seguridad: si script.js no llegara a ejecutarse, el hero aparece solo. */
+html.intro:not(.intro-done) .hero-logo,
+html.intro:not(.intro-text):not(.intro-done) .title-container,
+html.intro:not(.intro-text):not(.intro-done) .tagline-bytes,
+html.intro:not(.intro-text):not(.intro-done) .scroll-indicator { animation: introFailsafe 0.6s 10s forwards; }
+@keyframes introFailsafe { to { opacity: 1; transform: none; } }
+
 .brand-name-bytes {
-    font-size: clamp(4rem, 15vw, 9rem); 
+    font-size: clamp(4rem, 15vw, 9rem);
     font-weight: 900; 
     font-style: italic;
     letter-spacing: -2px; 

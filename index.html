@@ -22,6 +22,14 @@
     <link rel="preload" as="image" href="recursos_bytes/Logo Bytes-57.png">
     <link rel="stylesheet" href="CSS/base.css">
     <link rel="stylesheet" href="CSS/styles.css">
+    <!-- Intro del logo: se marca antes del primer pintado para que el logo
+         fijo no parpadee antes de ensamblarse. Sin esta clase (sin JS o con
+         movimiento reducido) la portada se ve en su estado normal. -->
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('intro');
+        }
+    </script>
 </head>
 <body>
 
@@ -62,7 +70,7 @@
         <section class="space-container">
             <main class="brand-landing">
                 <div class="brand-wrapper">
-                    <img src="recursos_bytes/Logo Bytes-57.png" alt="Bytes" class="hero-logo" width="160" height="160" fetchpriority="high" decoding="async">
+                    <span class="hero-mark"><img src="recursos_bytes/Logo Bytes-57.png" alt="Bytes" class="hero-logo" width="160" height="160" fetchpriority="high" decoding="async"></span>
                     <div class="title-container">
                         <h1 class="brand-name-bytes">BYTES</h1>
                     </div>
