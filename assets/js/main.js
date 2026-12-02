@@ -1,12 +1,16 @@
 /**
- * Interacciones de la portada de Bytes Technology.
- * Cada bloque es independiente: si un elemento no existe, su función no hace nada.
+ * Interacciones del sitio de Bytes Technology.
+ * Cada bloque es independiente: si un elemento no existe en la página,
+ * su función no hace nada.
  */
 import { initRings } from './rings.js';
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+const CONTACT_EMAIL = 'contactosbytes@gmail.com';
+const FORM_TIMEOUT_MS = 20000;
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -55,6 +59,7 @@ function initHeader() {
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 }
 
+/* Marca en el menú la sección de esta página que se está viendo. */
 function initActiveLink() {
     const links = new Map();
     document.querySelectorAll('#nav-links a[href^="#"]').forEach((link) => {
@@ -137,15 +142,33 @@ function initReveal() {
     items.forEach((item) => observer.observe(item));
 }
 
-/* ---------- Portada: progreso de scroll para desvanecer el texto ---------- */
-function initHeroProgress() {
+/* ---------- Portada: vuelo a través de los anillos ---------- */
+function initHero() {
     const hero = document.querySelector('.hero');
-    if (!hero || reducedMotion) return;
+    const canvas = document.getElementById('hero-canvas');
+    if (!hero || !canvas) return;
 
-    scrollTasks.push((y) => {
-        const progress = clamp01(y / Math.max(1, hero.offsetHeight));
-        hero.style.setProperty('--hp', progress.toFixed(4));
-    });
+    const sheet = document.querySelector('.sheet-flight');
+
+    // El vuelo ocupa el margen que deja la hoja antes de subir y sigue mientras
+    // ésta cubre la primera mitad de la portada: así nunca queda un fondo vacío.
+    const FLIGHT_OVERLAP = 0.5;
+
+    function measure() {
+        const heroHeight = Math.max(1, hero.offsetHeight);
+        const gap = sheet ? parseFloat(getComputedStyle(sheet).marginTop) || 0 : 0;
+        const y = window.scrollY;
+        return {
+            flight: clamp01(y / (gap + heroHeight * FLIGHT_OVERLAP)),
+            covered: y >= heroHeight + gap,
+        };
+    }
+
+    if (!reducedMotion) {
+        scrollTasks.push(() => hero.style.setProperty('--hp', measure().flight.toFixed(4)));
+    }
+
+    initRings(canvas, { reducedMotion, getProgress: measure });
 }
 
 /* ---------- Manifiesto: las palabras se encienden al avanzar ---------- */
@@ -175,36 +198,87 @@ function initWordReveal() {
 
 /* ---------- Proceso: la línea avanza y enciende cada paso ---------- */
 function initStepsProgress() {
-    const list = document.querySelector('[data-progress]');
-    if (!list) return;
-    const steps = [...list.querySelectorAll('.step')];
+    document.querySelectorAll('[data-progress]').forEach((list) => {
+        const steps = [...list.querySelectorAll('.step')];
 
-    if (reducedMotion) {
-        list.style.setProperty('--p', '1');
-        steps.forEach((step) => step.classList.add('is-on'));
-        return;
-    }
+        if (reducedMotion) {
+            list.style.setProperty('--p', '1');
+            steps.forEach((step) => step.classList.add('is-on'));
+            return;
+        }
 
-    scrollTasks.push((_, viewport) => {
-        const rect = list.getBoundingClientRect();
-        const vertical = getComputedStyle(list).gridTemplateColumns.split(' ').length === 1;
-        const progress = vertical
-            ? clamp01((viewport * 0.62 - rect.top) / rect.height)
-            : clamp01((viewport * 0.9 - rect.top) / (viewport * 0.55));
+        scrollTasks.push((_, viewport) => {
+            const rect = list.getBoundingClientRect();
+            const vertical = getComputedStyle(list).gridTemplateColumns.split(' ').length === 1;
+            const progress = vertical
+                ? clamp01((viewport * 0.62 - rect.top) / rect.height)
+                : clamp01((viewport * 0.9 - rect.top) / (viewport * 0.55));
 
-        list.style.setProperty('--p', progress.toFixed(4));
-        steps.forEach((step) => {
-            const node = step.querySelector('.step-node');
-            const nodeRect = node.getBoundingClientRect();
-            const at = vertical
-                ? (nodeRect.top + nodeRect.height / 2 - rect.top) / rect.height
-                : (nodeRect.left + nodeRect.width / 2 - rect.left) / rect.width;
-            step.classList.toggle('is-on', progress >= at);
+            list.style.setProperty('--p', progress.toFixed(4));
+            steps.forEach((step) => {
+                const nodeRect = step.querySelector('.step-node').getBoundingClientRect();
+                const at = vertical
+                    ? (nodeRect.top + nodeRect.height / 2 - rect.top) / rect.height
+                    : (nodeRect.left + nodeRect.width / 2 - rect.left) / rect.width;
+                step.classList.toggle('is-on', progress >= at);
+            });
         });
     });
 }
 
-/* ---------- Cursor: foco en tarjetas, botones magnéticos y resplandor ---------- */
+/* ---------- Rótulo de ANA: crece o se funde con el scroll ---------- */
+function initWordScale() {
+    if (reducedMotion) return;
+
+    // Entra grande y se asienta al llegar al centro de la pantalla.
+    document.querySelectorAll('[data-scale-in]').forEach((word) => {
+        const anchor = word.parentElement;
+        scrollTasks.push((_, viewport) => {
+            // Se mide el contenedor, no el rótulo: su propia escala falsearía la medida.
+            const top = anchor.getBoundingClientRect().top + word.offsetTop;
+            word.style.setProperty('--s', clamp01((viewport * 0.98 - top) / (viewport * 0.62)).toFixed(4));
+        });
+    });
+
+    // Portada de página: se aleja hacia el fondo al empezar a bajar.
+    document.querySelectorAll('[data-scale-out]').forEach((word) => {
+        scrollTasks.push((y, viewport) => {
+            word.style.setProperty('--s', clamp01(y / (viewport * 0.7)).toFixed(4));
+        });
+    });
+}
+
+/* ---------- Escenario 3D: las ventanas se enderezan al acercarse ---------- */
+function initStage() {
+    const stage = document.querySelector('[data-stage]');
+    if (!stage || reducedMotion) return;
+
+    scrollTasks.push((_, viewport) => {
+        const rect = stage.getBoundingClientRect();
+        stage.style.setProperty('--sp', clamp01((viewport - rect.top) / (viewport * 0.78)).toFixed(4));
+    });
+}
+
+/* ---------- Narración fijada: qué capa de ANA está en pantalla ---------- */
+function initStory() {
+    const story = document.querySelector('[data-story]');
+    if (!story) return;
+    const steps = [...story.querySelectorAll('[data-story-step]')];
+
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const index = steps.indexOf(entry.target);
+            story.dataset.active = String(index);
+            steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+        }
+    }, { rootMargin: '-50% 0px -50% 0px' });
+
+    steps.forEach((step) => observer.observe(step));
+    steps[0]?.classList.add('is-active');
+}
+
+/* ---------- Cursor: foco en tarjetas y resplandor ambiental ---------- */
 function initSpotlight() {
     if (!finePointer) return;
 
@@ -227,26 +301,6 @@ function initSpotlight() {
                     card.style.setProperty('--my', `${y - rect.top}px`);
                 }
             });
-        });
-    });
-}
-
-function initMagnetic() {
-    if (!finePointer || reducedMotion) return;
-
-    document.querySelectorAll('[data-magnetic]').forEach((element) => {
-        const strength = parseFloat(element.dataset.magnetic) || 0.28;
-
-        element.addEventListener('pointermove', (event) => {
-            const rect = element.getBoundingClientRect();
-            const dx = (event.clientX - (rect.left + rect.width / 2)) * strength;
-            const dy = (event.clientY - (rect.top + rect.height / 2)) * strength;
-            element.style.setProperty('--tx', `${dx.toFixed(1)}px`);
-            element.style.setProperty('--ty', `${dy.toFixed(1)}px`);
-        });
-        element.addEventListener('pointerleave', () => {
-            element.style.setProperty('--tx', '0px');
-            element.style.setProperty('--ty', '0px');
         });
     });
 }
@@ -294,28 +348,31 @@ function initCursorGlow() {
     });
 }
 
-/* ---------- ANA: la luz del titular sigue al cursor ---------- */
+/* ---------- ANA: la luz del rótulo sigue al cursor ---------- */
 function initCursorText() {
-    const word = document.querySelector('[data-cursor-text]');
-    const section = word?.closest('section');
-    if (!word || !section || !finePointer || reducedMotion) return;
+    if (!finePointer || reducedMotion) return;
 
-    let queued = false;
-    let x = 0;
-    let y = 0;
+    document.querySelectorAll('[data-cursor-text]').forEach((word) => {
+        const section = word.closest('section');
+        if (!section) return;
 
-    section.addEventListener('pointermove', (event) => {
-        x = event.clientX;
-        y = event.clientY;
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => {
-            queued = false;
-            const rect = word.getBoundingClientRect();
-            word.style.setProperty('--tx', `${x - rect.left}px`);
-            word.style.setProperty('--ty', `${y - rect.top}px`);
-        });
-    }, { passive: true });
+        let queued = false;
+        let x = 0;
+        let y = 0;
+
+        section.addEventListener('pointermove', (event) => {
+            x = event.clientX;
+            y = event.clientY;
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(() => {
+                queued = false;
+                const rect = word.getBoundingClientRect();
+                word.style.setProperty('--tx', `${x - rect.left}px`);
+                word.style.setProperty('--ty', `${y - rect.top}px`);
+            });
+        }, { passive: true });
+    });
 }
 
 /* ---------- ANA: texto que se escribe solo ---------- */
@@ -391,22 +448,72 @@ function initTypedPrompt() {
     })();
 }
 
+/* ---------- Formulario de contacto ----------
+   El trabajo de verdad lo hace contacto.php. Aquí sólo se evita la recarga:
+   se envían los campos por fetch y se escribe la respuesta bajo el botón.
+   Sin JavaScript el formulario hace su POST normal y contacto.php responde
+   con su propia página de confirmación. */
+function initContactForm() {
+    document.querySelectorAll('[data-contact-form]').forEach((form) => {
+        const button = form.querySelector('[type="submit"]');
+        const status = form.querySelector('.form-status');
+        if (!button || !status) return;
+
+        const show = (message, kind) => {
+            status.textContent = message;
+            status.className = `form-status is-${kind}`;
+        };
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (button.disabled) return;   // doble clic: un solo envío
+
+            button.disabled = true;
+            show('Enviando tu solicitud…', 'loading');
+
+            try {
+                // El Accept le dice a contacto.php que responda JSON.
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { Accept: 'application/json' },
+                    body: new FormData(form),
+                    signal: AbortSignal.timeout(FORM_TIMEOUT_MS),
+                });
+                const result = await response.json();
+
+                if (result.ok) {
+                    show(result.mensaje, 'ok');
+                    form.reset();
+                } else {
+                    // Validación o fallo de envío: el servidor ya explica el motivo.
+                    show(result.mensaje || `No pudimos enviar tu solicitud. Escríbenos a ${CONTACT_EMAIL}.`, 'error');
+                }
+            } catch (error) {
+                console.error('No se pudo enviar el formulario:', error);
+                show(`No pudimos enviar tu solicitud. Revisa tu conexión o escríbenos a ${CONTACT_EMAIL}.`, 'error');
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+}
+
 /* ---------- Arranque ---------- */
 initHeader();
 initActiveLink();
 initMobileMenu();
 initReveal();
-initHeroProgress();
+initHero();
 initWordReveal();
 initStepsProgress();
+initWordScale();
+initStage();
+initStory();
 initSpotlight();
-initMagnetic();
 initCursorGlow();
 initCursorText();
 initChatDemo();
 initTypedPrompt();
-
-const heroCanvas = document.getElementById('hero-canvas');
-if (heroCanvas) initRings(heroCanvas, { reducedMotion });
+initContactForm();
 
 runScrollTasks();

@@ -1,3 +1,7 @@
 .DS_Store
 node_modules/
+
+# Credenciales del correo y datos de quienes escriben por el formulario
 contacto-config.php
+almacen/solicitudes.log
+almacen/limite.json

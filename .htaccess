@@ -1,0 +1,97 @@
+# ============================================================
+#  .HTACCESS — Seguridad y rendimiento de todo el sitio (Apache).
+#
+#  Cabeceras que el navegador aplica a cada respuesta, bloqueo de
+#  archivos que no deben verse desde internet y un filtro básico
+#  contra peticiones con intentos de inyección.
+# ============================================================
+
+# Sin listado de carpetas: /assets/ no muestra su contenido.
+Options -Indexes
+
+# ------------------------------------------------------------
+# Archivos que nunca se sirven
+# ------------------------------------------------------------
+
+# Archivos ocultos (.git, .htaccess, .env…)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Credenciales del formulario, documentación interna y registros.
+<FilesMatch "^(contacto-config.*\.php|.*\.(md|log|json|bak|old|orig|sql|sh|ini|env|swp)|.*~)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Cualquier ruta dentro de .git u otra carpeta oculta
+    # (menos .well-known, que usan los certificados HTTPS).
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule (^|/)\. - [F,L]
+
+    # Sólo los métodos que usa el sitio (TRACE, PUT, DELETE… fuera).
+    RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST|OPTIONS)$
+    RewriteRule .* - [R=405,L]
+
+    # Filtro básico de inyección en la URL: etiquetas <script>, esquemas
+    # javascript:, recorrido de directorios, bytes nulos y SQL típico.
+    # El sitio no usa parámetros en la URL, así que no hay falsos positivos.
+    RewriteCond %{QUERY_STRING} (<|%3C).*(script|iframe|object|embed|svg).*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} (javascript|vbscript|data)(:|%3A) [NC,OR]
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.%2F|%2E%2E) [NC,OR]
+    RewriteCond %{QUERY_STRING} (%00|%0A|%0D) [NC,OR]
+    RewriteCond %{QUERY_STRING} (union.*select|select.*from|insert.*into|drop.*table|information_schema|sleep\(|benchmark\() [NC,OR]
+    RewriteCond %{QUERY_STRING} (base64_(en|de)code|eval\(|GLOBALS|_REQUEST|/etc/passwd) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# ------------------------------------------------------------
+# Cabeceras de seguridad
+# ------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Política de contenidos estricta: el sitio sólo carga sus propios
+    # archivos (sin CDN, sin scripts ni estilos en línea), así que todo lo
+    # demás queda prohibido. Si algún día se añade un recurso externo, hay
+    # que autorizarlo aquí o el navegador lo bloqueará.
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+
+    # El navegador no adivina tipos: un .txt nunca se ejecuta como script.
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Nadie puede meter el sitio en un <iframe> ajeno (clickjacking).
+    Header always set X-Frame-Options "DENY"
+
+    # Al salir hacia otro sitio sólo se envía el dominio, no la ruta.
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # APIs del navegador que el sitio no usa: todas cerradas.
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+
+    # Aísla la ventana de las que abran otros sitios.
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+
+    # Sólo HTTPS durante un año, cuando el sitio ya se sirve por HTTPS.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+    # No anunciar versiones del servidor ni de PHP.
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+# ------------------------------------------------------------
+# Rendimiento
+# ------------------------------------------------------------
+
+# Texto comprimido: HTML, CSS, JS y SVG viajan mucho más ligeros.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
+# Las tipografías no cambian nunca: el navegador las guarda un año.
+# (CSS y JS no llevan caché larga a propósito: así cada despliegue se ve al instante.)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

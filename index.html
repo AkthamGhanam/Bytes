@@ -12,7 +12,7 @@
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Bytes Technology">
     <meta property="og:title" content="Bytes Technology — La nueva realidad de la IA">
-    <meta property="og:description" content="Sitios web, sistemas empresariales e inteligencia artificial propia, construidos con ingeniería profunda y diseño de clase mundial.">
+    <meta property="og:description" content="Bytes Technology diseña y construye sitios web, sistemas empresariales e inteligencia artificial propia. Conoce a ANA, el núcleo inteligente de tu ecosistema digital.">
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,10 +36,14 @@
         <symbol id="arrow" viewBox="0 0 16 16">
             <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
+        <symbol id="check" viewBox="0 0 16 16">
+            <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
     </svg>
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
     <header class="site-header" id="site-header">
         <div class="nav-bar">
@@ -49,14 +53,14 @@
             </a>
 
             <nav class="nav-links" id="nav-links" aria-label="Principal">
-                <a href="#servicios">Servicios</a>
-                <a href="#ana">ANA</a>
+                <a href="servicios.html">Web y sistemas</a>
+                <a href="ana.html">ANA</a>
                 <a href="#proceso">Proceso</a>
                 <a href="#trayectoria">Trayectoria</a>
             </nav>
 
             <div class="nav-actions">
-                <a class="btn btn-light btn-sm" href="#contacto" data-magnetic>Hablemos</a>
+                <a class="btn btn-light btn-sm" href="#contacto">Contacto</a>
                 <button class="menu-toggle" id="menu-toggle" type="button"
                         aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
                     <span></span><span></span>
@@ -67,8 +71,8 @@
 
     <div class="mobile-menu" id="mobile-menu" hidden>
         <nav aria-label="Menú móvil">
-            <a href="#servicios"><span>01</span>Servicios</a>
-            <a href="#ana"><span>02</span>ANA</a>
+            <a href="servicios.html"><span>01</span>Web y sistemas</a>
+            <a href="ana.html"><span>02</span>ANA</a>
             <a href="#proceso"><span>03</span>Proceso</a>
             <a href="#trayectoria"><span>04</span>Trayectoria</a>
             <a href="#contacto"><span>05</span>Contacto</a>
@@ -88,53 +92,50 @@
 
             <div class="hero-inner container">
                 <div class="hero-copy">
-                    <p class="eyebrow hero-fade" style="--d:0"><span class="dot"></span>Ingeniería de software e inteligencia artificial</p>
+                    <p class="eyebrow hero-fade d0">Ingeniería de software e inteligencia artificial</p>
                     <h1 class="hero-title" id="hero-title">
-                        <span class="line"><span style="--d:1">La nueva</span></span>
-                        <span class="line"><span style="--d:2">realidad</span></span>
-                        <span class="line"><span style="--d:3" class="grad">de la IA.</span></span>
+                        <span class="line"><span class="d1">La nueva</span></span>
+                        <span class="line"><span class="d2">realidad</span></span>
+                        <span class="line"><span class="d3 grad">de la IA.</span></span>
                     </h1>
-                    <p class="hero-lead hero-fade" style="--d:4">
+                    <p class="hero-lead hero-fade d4">
                         En Bytes Technology diseñamos y construimos sitios web, sistemas a medida
                         e inteligencia artificial propia para que tu empresa opere a otro nivel.
                     </p>
-                    <div class="hero-cta hero-fade" style="--d:5">
-                        <a class="btn btn-light" href="#contacto" data-magnetic>
-                            Hablemos
-                            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-                        </a>
-                        <a class="btn btn-ghost" href="#ana" data-magnetic>Conoce a ANA</a>
+                    <div class="hero-cta hero-fade d5">
+                        <a class="btn btn-light" href="#contacto">Cuéntanos tu proyecto <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                        <a class="btn btn-ghost" href="ana.html">Conoce a ANA</a>
                     </div>
                 </div>
             </div>
 
-            <div class="hero-foot container hero-fade" style="--d:6">
+            <div class="hero-foot container hero-fade d6">
                 <p class="mono">Est. 2024 <i></i> Colombia — Venezuela</p>
                 <a class="scroll-hint mono" href="#manifiesto">Desliza<span aria-hidden="true"></span></a>
             </div>
         </section>
 
-        <div class="sheet">
+        <div class="sheet sheet-flight">
 
         <!-- ======================= MANIFIESTO ======================= -->
         <section class="manifesto" id="manifiesto" aria-label="Nuestra visión">
             <div class="container">
-                <p class="eyebrow reveal"><span class="dot"></span>Quiénes somos</p>
+                <p class="eyebrow reveal">Quiénes somos</p>
                 <p class="manifesto-text" data-words>
                     Elevamos el estándar del desarrollo de software. Ingeniería profunda,
                     diseño de clase mundial e inteligencia propia en el núcleo de cada solución.
                 </p>
 
                 <ul class="facts" role="list">
-                    <li class="reveal" style="--i:0">
+                    <li class="reveal">
                         <span class="mono">Origen</span>
                         <strong>Colombia — Venezuela</strong>
                     </li>
-                    <li class="reveal" style="--i:1">
+                    <li class="reveal i1">
                         <span class="mono">Desde</span>
                         <strong>2024</strong>
                     </li>
-                    <li class="reveal" style="--i:2">
+                    <li class="reveal i2">
                         <span class="mono">IA propia</span>
                         <strong>ANA · Neural Model v3.0</strong>
                     </li>
@@ -146,7 +147,7 @@
         <section class="services" id="servicios" aria-labelledby="services-title">
             <div class="container">
                 <header class="section-head">
-                    <p class="eyebrow reveal"><span class="dot"></span>Ecosistema</p>
+                    <p class="eyebrow reveal">Ecosistema</p>
                     <h2 class="section-title reveal" id="services-title">Tres núcleos.<br><span class="soft">Un solo ecosistema.</span></h2>
                 </header>
 
@@ -161,7 +162,7 @@
                                 El núcleo inteligente de tu ecosistema digital: automatiza procesos
                                 complejos, gestiona datos en tiempo real y conecta todas las áreas de tu negocio.
                             </p>
-                            <a class="link-arrow" href="#ana">Descubrir ANA <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                            <a class="link-arrow" href="ana.html">Descubrir ANA <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
                         </div>
                         <div class="card-visual ana-visual" aria-hidden="true">
                             <svg class="orbit" viewBox="0 0 860 860">
@@ -182,7 +183,7 @@
                     </article>
 
                     <!-- WEB -->
-                    <article class="card card-web reveal" data-spotlight style="--i:1">
+                    <article class="card card-web reveal i1" data-spotlight>
                         <div class="card-visual web-visual" aria-hidden="true">
                             <div class="browser">
                                 <div class="browser-bar"><i></i><i></i><i></i><span class="mono">tumarca.com</span></div>
@@ -200,19 +201,16 @@
                             <h3>Desarrollo web</h3>
                             <p class="card-lead">Potencia en cada pixel.</p>
                             <p class="card-text">Sitios a medida que convierten: una visión que cambia tu marca, pensada para la nueva era de la web inteligente.</p>
-                            <a class="link-arrow" href="#contacto">Cotizar mi web <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                            <a class="link-arrow" href="servicios.html#web">Ver desarrollo web <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
                         </div>
                     </article>
 
                     <!-- SISTEMAS -->
-                    <article class="card card-sys reveal" data-spotlight style="--i:2">
+                    <article class="card card-sys reveal i2" data-spotlight>
                         <div class="card-visual sys-visual" aria-hidden="true">
                             <div class="panel">
-                                <div class="panel-head"><span class="mono">Operación</span><span class="live mono"><i></i>En vivo</span></div>
-                                <div class="bars">
-                                    <b style="--h:38%"></b><b style="--h:56%"></b><b style="--h:44%"></b><b style="--h:72%"></b>
-                                    <b style="--h:60%"></b><b style="--h:84%"></b><b style="--h:66%"></b><b style="--h:96%"></b>
-                                </div>
+                                <div class="panel-head"><span class="mono">Operación</span><span class="live mono">En vivo</span></div>
+                                <div class="bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
                                 <div class="panel-rows"><b></b><b></b><b></b></div>
                             </div>
                         </div>
@@ -221,7 +219,7 @@
                             <h3>Sistemas y apps</h3>
                             <p class="card-lead">Ecosistemas privados.</p>
                             <p class="card-text">Software de gestión y automatización diseñado alrededor de la lógica real de tu empresa.</p>
-                            <a class="link-arrow" href="#contacto">Diseñar mi sistema <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                            <a class="link-arrow" href="servicios.html#sistemas">Ver sistemas y apps <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
                         </div>
                     </article>
                 </div>
@@ -232,61 +230,17 @@
         <section class="ana" id="ana" aria-labelledby="ana-title">
             <div class="ana-glow" aria-hidden="true"></div>
             <div class="container">
-                <p class="eyebrow center reveal"><span class="dot"></span>Inteligencia artificial propia</p>
-                <h2 class="ana-word" id="ana-title" data-cursor-text>ANA</h2>
+                <p class="eyebrow center reveal">Inteligencia artificial propia</p>
+                <h2 class="ana-word" id="ana-title" data-cursor-text data-scale-in>ANA</h2>
                 <p class="ana-tagline reveal">La inteligencia que trasciende lo convencional.</p>
-
-                <div class="ana-grid">
-                    <div class="ana-layers">
-                        <p class="ana-intro reveal">
-                            A diferencia de los modelos genéricos, ANA aprende tu empresa: no solo la procesa.
-                            Opera en tres capas simultáneas.
-                        </p>
-                        <ol class="layers" role="list">
-                            <li class="reveal" style="--i:0">
-                                <span class="mono">01</span>
-                                <div><h3>Percepción</h3><p>Lee los datos de tu operación en tiempo real.</p></div>
-                            </li>
-                            <li class="reveal" style="--i:1">
-                                <span class="mono">02</span>
-                                <div><h3>Razonamiento</h3><p>Entiende el contexto de tu modelo de negocio.</p></div>
-                            </li>
-                            <li class="reveal" style="--i:2">
-                                <span class="mono">03</span>
-                                <div><h3>Ejecución</h3><p>Actúa de forma autónoma, con la supervisión que tú configures.</p></div>
-                            </li>
-                        </ol>
-                        <a class="btn btn-accent reveal" href="#contacto" data-magnetic>
-                            Solicitar demo
-                            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-                        </a>
-                    </div>
-
-                    <div class="chat reveal" data-spotlight-group>
-                        <div class="chat-window" data-spotlight data-chat>
-                            <div class="chat-head">
-                                <svg class="chat-iso" aria-hidden="true"><use href="#iso"/></svg>
-                                <span>ANA</span>
-                                <span class="chat-status mono"><i></i>Demostración</span>
-                            </div>
-                            <p class="visually-hidden">
-                                Ejemplo de conversación. Usuario: ANA, ¿cómo va la operación hoy?
-                                ANA: Todo en orden. Detecté un retraso en dos pedidos y ya reprogramé la ruta.
-                                ¿Quieres el reporte ejecutivo? Usuario: Sí, envíalo al equipo. ANA: Hecho.
-                            </p>
-                            <div class="chat-body" aria-hidden="true">
-                                <p class="msg msg-user" data-msg>ANA, ¿cómo va la operación hoy?</p>
-                                <p class="msg msg-ana" data-msg data-type>Todo en orden. Detecté un retraso en dos pedidos y ya reprogramé la ruta. ¿Quieres el reporte ejecutivo?</p>
-                                <p class="msg msg-user" data-msg>Sí, envíalo al equipo.</p>
-                                <p class="msg msg-ana" data-msg data-type>Hecho. Reporte enviado.</p>
-                            </div>
-                            <div class="chat-input" aria-hidden="true">
-                                <span>Escribe a ANA…</span>
-                                <i><svg class="icon"><use href="#arrow"/></svg></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p class="ana-teaser reveal">
+                    A diferencia de los modelos genéricos, ANA aprende tu empresa: no solo la procesa.
+                    Percibe tus datos en tiempo real, razona sobre tu modelo de negocio y ejecuta
+                    con la supervisión que tú configures.
+                </p>
+                <p class="ana-actions reveal">
+                    <a class="btn btn-accent" href="ana.html">Conocer a ANA <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                </p>
             </div>
         </section>
 
@@ -294,7 +248,7 @@
         <section class="process" id="proceso" aria-labelledby="process-title">
             <div class="container">
                 <header class="section-head">
-                    <p class="eyebrow reveal"><span class="dot"></span>El camino de Bytes</p>
+                    <p class="eyebrow reveal">El camino de Bytes</p>
                     <h2 class="section-title reveal" id="process-title">De la idea<br><span class="soft">a producción.</span></h2>
                 </header>
 
@@ -332,7 +286,7 @@
         <section class="journey" id="trayectoria" aria-labelledby="journey-title">
             <div class="container">
                 <header class="section-head">
-                    <p class="eyebrow reveal"><span class="dot"></span>Nuestra trayectoria</p>
+                    <p class="eyebrow reveal">Nuestra trayectoria</p>
                     <h2 class="section-title reveal" id="journey-title">Cada año,<br><span class="soft">un salto.</span></h2>
                 </header>
 
@@ -366,8 +320,8 @@
         </section>
 
         <!-- ======================= CONTACTO ======================= -->
-        <section class="cta" id="contacto" aria-labelledby="cta-title">
-            <svg class="cta-rings" viewBox="0 0 860 860" aria-hidden="true">
+        <section class="contact" id="contacto" aria-labelledby="contact-title">
+            <svg class="contact-rings" viewBox="0 0 860 860" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <path class="o o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
                     <path class="o o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
@@ -375,18 +329,59 @@
                     <path class="o o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
                 </g>
             </svg>
-            <div class="container cta-inner">
-                <p class="eyebrow center reveal"><span class="dot"></span>Contacto</p>
-                <h2 class="cta-title reveal" id="cta-title">¿Listo para el<br><span class="grad">siguiente nivel?</span></h2>
-                <p class="cta-lead reveal">Cuéntanos qué necesitas. Nuestro equipo técnico te responde en menos de 24 horas.</p>
-                <a class="orb reveal" href="mailto:contactosbytes@gmail.com" data-magnetic="0.35">
-                    <span>Hablemos</span>
-                    <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-                </a>
-                <p class="cta-links reveal">
-                    <a href="mailto:contactosbytes@gmail.com">contactosbytes@gmail.com</a>
-                    <a href="https://www.instagram.com/bytes_technology/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                </p>
+            <div class="container contact-grid">
+                <div class="contact-copy">
+                    <p class="eyebrow reveal">Contacto</p>
+                    <h2 class="contact-title reveal" id="contact-title">¿Listo para el<br><span class="grad">siguiente nivel?</span></h2>
+                    <p class="contact-lead reveal">Cuéntanos qué necesitas y nuestro equipo técnico se pondrá en contacto contigo.</p>
+                    <ul class="contact-direct reveal" role="list">
+                        <li><span class="mono">Correo</span><a href="mailto:contactosbytes@gmail.com">contactosbytes@gmail.com</a></li>
+                        <li><span class="mono">Instagram</span><a href="https://www.instagram.com/bytes_technology/" target="_blank" rel="noopener noreferrer">@bytes_technology</a></li>
+                        <li><span class="mono">Respuesta</span><span>En menos de 24 horas</span></li>
+                    </ul>
+                </div>
+
+                <form class="contact-form reveal" action="contacto.php" method="post" data-contact-form>
+                    <input type="hidden" name="_origen" value="Inicio">
+                    <!-- Trampa antispam: invisible para las personas, los bots la rellenan. -->
+                    <div class="hp" aria-hidden="true">
+                        <label>No rellenes este campo <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+                    </div>
+
+                    <div class="field">
+                        <label for="c-nombre">Nombre</label>
+                        <input id="c-nombre" name="Nombre" type="text" autocomplete="name" required minlength="2" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="c-email">Correo</label>
+                        <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="c-telefono">Teléfono <span>opcional</span></label>
+                        <input id="c-telefono" name="Telefono" type="tel" autocomplete="tel" maxlength="40">
+                    </div>
+                    <div class="field">
+                        <label for="c-servicio">¿Qué necesitas?</label>
+                        <div class="select">
+                            <select id="c-servicio" name="Servicio">
+                                    <option>Desarrollo web</option>
+                                    <option>Sistema o app a medida</option>
+                                    <option>ANA AI</option>
+                                    <option selected>Aún no lo sé</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="c-detalles">Cuéntanos tu proyecto</label>
+                        <textarea id="c-detalles" name="Detalles" rows="5" required minlength="10" maxlength="5000"></textarea>
+                    </div>
+
+                    <div class="form-foot">
+                        <p class="form-note">Usamos estos datos únicamente para responder a tu solicitud.</p>
+                        <button type="submit" class="btn btn-accent">Enviar solicitud <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                    </div>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
 
@@ -395,13 +390,13 @@
 
     <footer class="site-footer">
         <div class="container footer-top">
-            <a class="brand" href="#inicio" aria-label="Bytes Technology, volver arriba">
+            <a class="brand" href="#inicio" aria-label="Bytes Technology, ir al inicio">
                 <svg class="brand-iso" aria-hidden="true"><use href="#iso"/></svg>
                 <svg class="brand-word" aria-hidden="true"><use href="#wordmark"/></svg>
             </a>
             <nav class="footer-nav" aria-label="Pie de página">
-                <a href="#servicios">Servicios</a>
-                <a href="#ana">ANA</a>
+                <a href="servicios.html">Web y sistemas</a>
+                <a href="ana.html">ANA</a>
                 <a href="#proceso">Proceso</a>
                 <a href="#trayectoria">Trayectoria</a>
                 <a href="#contacto">Contacto</a>
