@@ -75,6 +75,13 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
     background: var(--bg);
+    /* Sin barra de desplazamiento visible: se sigue pudiendo bajar con rueda,
+       teclado o dedo; sólo se oculta la barra. */
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
 }
 
 body {
