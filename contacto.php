@@ -1,7 +1,7 @@
 <?php
 /* ============================================================
-   CONTACTO.PHP — Recibe el formulario de contacto de las tres páginas
-   del sitio (inicio, Web y sistemas, ANA).
+   CONTACTO.PHP — Recibe el formulario de contacto de las cuatro páginas
+   del sitio (inicio, Web, Sistemas y ANA).
 
    Sin servicios de terceros ni librerías: valida los datos, deja
    constancia en disco y envía el correo. Dos modos de envío, según

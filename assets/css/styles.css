@@ -581,9 +581,9 @@ textarea {
     display: flex;
     align-items: baseline;
     gap: 18px;
-    padding: 16px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
-    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
     font-weight: 620;
     letter-spacing: -0.04em;
     line-height: 1.1;
@@ -608,6 +608,7 @@ textarea {
 .mobile-menu.is-open a:nth-child(3) { transition-delay: 120ms; }
 .mobile-menu.is-open a:nth-child(4) { transition-delay: 180ms; }
 .mobile-menu.is-open a:nth-child(5) { transition-delay: 240ms; }
+.mobile-menu.is-open a:nth-child(6) { transition-delay: 300ms; }
 
 .mobile-menu-foot {
     font-family: var(--mono);
@@ -952,7 +953,7 @@ textarea {
     justify-content: center;
 }
 
-.card-ana:not(.card-chat) h3 {
+.card-ana h3 {
     font-size: clamp(3.4rem, 7vw, 6rem);
     letter-spacing: -0.06em;
     line-height: 0.9;
@@ -1250,7 +1251,6 @@ textarea {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding-top: 6px;
 }
 
 .chips li {
@@ -1357,43 +1357,10 @@ textarea {
     animation-delay: 0.24s;
 }
 
-/* Conversación de demostración */
-.chat {
-    flex: 1 1 54%;
-    display: grid;
-    align-items: center;
-    padding: clamp(20px, 3vw, 40px);
-    background: radial-gradient(circle at 60% 40%, rgba(36, 117, 14, 0.4), transparent 68%);
-}
-
-.chat-window {
-    border-radius: 24px;
-    background: rgba(8, 12, 9, 0.78);
-    box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 80px rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-}
-
-.chat-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--line);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-}
-
-.chat-iso {
+/* Conversación de demostración */.chat-iso {
     width: 22px;
     height: 22px;
     color: var(--accent);
-}
-
-.chat-status {
-    margin-left: auto;
-    font-size: 0.625rem;
-    color: var(--dim);
 }
 
 .chat-body {
@@ -1433,6 +1400,192 @@ textarea {
 .js [data-chat] .msg.show {
     display: block;
     animation: fade-up 0.5s var(--ease) both;
+}
+
+/* Bloques de producto: texto a un lado, maqueta al otro */
+.feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: center;
+}
+
+.feature-flip .feature-copy {
+    order: 2;
+}
+
+.ticks {
+    margin-top: 32px;
+}
+
+.ticks li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+}
+
+.ticks li:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.ticks .icon {
+    color: var(--accent);
+}
+
+.feature-visual {
+    position: relative;
+}
+
+/* Halo detrás de la maqueta */
+.feature-visual::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background: radial-gradient(circle at 50% 45%, rgba(36, 117, 14, 0.42), transparent 64%);
+    pointer-events: none;
+}
+
+.mock {
+    position: relative;
+    border-radius: var(--radius);
+    background: rgba(11, 15, 12, 0.82);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 110px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.mock > * {
+    position: relative;
+    z-index: 1;
+}
+
+.mock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.mock-head .mono,
+.mock-foot {
+    font-size: 0.625rem;
+    color: var(--dim);
+}
+
+.mock-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mock-foot {
+    padding: 14px 22px;
+    border-top: 1px solid var(--line);
+    color: var(--accent);
+}
+
+.cal {
+    padding: 20px 22px 6px;
+}
+
+.cal-week,
+.cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.cal-week {
+    margin-bottom: 8px;
+    color: var(--dim);
+}
+
+.cal-days i {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.25;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    font-style: normal;
+    color: var(--muted);
+}
+
+/* Los días con recordatorio se encienden uno tras otro al entrar en pantalla */
+.cal-days .due {
+    background: var(--accent);
+    color: #04130a;
+    font-weight: 700;
+    box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.14);
+}
+
+.js .feature-visual .cal-days .due {
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--muted);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+    transition: background-color 0.6s var(--ease), color 0.6s, box-shadow 0.6s var(--ease);
+}
+
+.js .feature-visual.is-in .cal-days .due {
+    background: var(--accent);
+    color: #04130a;
+    box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.14);
+}
+
+.js .feature-visual.is-in .cal-days .due:nth-of-type(15) { transition-delay: 0.5s; }
+.js .feature-visual.is-in .cal-days .due:nth-of-type(20) { transition-delay: 0.85s; }
+.js .feature-visual.is-in .cal-days .due:nth-of-type(22) { transition-delay: 1.2s; }
+
+/* Doble clase: gana a la regla base que quita el relleno de las listas */
+.mock .reminders {
+    padding: 8px 22px 16px;
+}
+
+.reminders li {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+}
+
+.reminders .mono {
+    font-size: 0.625rem;
+    color: var(--accent);
+}
+
+.js .feature-visual .reminders li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.js .feature-visual.is-in .reminders li {
+    opacity: 1;
+    transform: none;
+}
+
+.js .feature-visual.is-in .reminders li:nth-child(1) { transition-delay: 0.6s; }
+.js .feature-visual.is-in .reminders li:nth-child(2) { transition-delay: 0.95s; }
+.js .feature-visual.is-in .reminders li:nth-child(3) { transition-delay: 1.3s; }
+
+.bento-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bento-3 .card h3 {
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
 }
 
 /* Narración fijada: el núcleo se queda en pantalla y cambia con cada capa */
@@ -1817,19 +1970,95 @@ textarea {
 
 .stage-browser {
     position: absolute;
-    inset: 0 14% 0 2%;
+    inset: 0 12% 0 0;
     box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 120px rgba(0, 0, 0, 0.6);
 }
 
-.stage-panel {
+.stage-phone {
     position: absolute;
-    right: 4%;
-    bottom: 12%;
-    width: 40%;
-    padding-bottom: 22px;
-    background: rgba(12, 17, 13, 0.92);
+    right: 3%;
+    bottom: 9%;
+    display: grid;
+    align-content: start;
+    gap: 9%;
+    width: 19%;
+    aspect-ratio: 9 / 18;
+    padding: 4.2% 2.2%;
+    border-radius: clamp(18px, 2.6vw, 34px);
+    background: rgba(12, 17, 13, 0.94);
     box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 100px rgba(0, 0, 0, 0.7), 0 0 90px rgba(var(--accent-rgb), 0.1);
     transform: translateZ(40px);
+}
+
+.stage-phone .sk {
+    height: 8px;
+}
+
+.stage-phone .sk-title {
+    width: 80%;
+    height: clamp(12px, 1.7vw, 20px);
+}
+
+.stage-phone .sk-btn {
+    width: 70%;
+    height: clamp(16px, 2.2vw, 28px);
+}
+
+.stage-phone .sk-block {
+    height: auto;
+    aspect-ratio: 5 / 3;
+    border-radius: 10px;
+}
+
+.stage-app {
+    position: absolute;
+    inset: 0 4%;
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+
+.stage-app .browser-bar .mono {
+    text-transform: none;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    height: calc(100% - 46px);
+}
+
+.app-side {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: clamp(18px, 3vw, 34px) clamp(14px, 2vw, 26px);
+    border-right: 1px solid var(--line);
+}
+
+.app-side .sk-title {
+    width: 70%;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.app-main {
+    padding: 0 clamp(18px, 3vw, 40px);
+}
+
+.app-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: clamp(16px, 2.4vw, 28px);
+}
+
+.stage .app-kpis .sk {
+    height: clamp(44px, 6.5vw, 84px);
+    border-radius: 14px;
+}
+
+.stage .bars {
+    height: clamp(100px, 17vw, 220px);
+    gap: clamp(8px, 1.4vw, 18px);
 }
 
 .stage .browser-bar {
@@ -1882,24 +2111,6 @@ textarea {
     color: var(--muted);
 }
 
-.sub-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 32px;
-    margin: clamp(64px, 8vw, 112px) 0 28px;
-    color: var(--muted);
-}
-
-.sub-title {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 640;
-    line-height: 1.05;
-    letter-spacing: -0.038em;
-    color: var(--text);
-}
-
 .plans {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1918,7 +2129,7 @@ textarea {
     box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.34);
 }
 
-.plan h4 {
+.plan h3 {
     margin-top: 16px;
     font-size: clamp(1.9rem, 3vw, 2.5rem);
     font-weight: 650;
@@ -2397,10 +2608,6 @@ textarea {
         flex-direction: column-reverse;
     }
 
-    .card-chat {
-        flex-direction: column;
-    }
-
     .ana-visual {
         min-height: 340px;
     }
@@ -2412,8 +2619,13 @@ textarea {
 
     .year,
     .split,
+    .feature,
     .contact-grid {
         grid-template-columns: 1fr;
+    }
+
+    .feature-flip .feature-copy {
+        order: 0;
     }
 
     .year {
@@ -2478,8 +2690,16 @@ textarea {
         padding: 22px 22px 0;
     }
 
-    .stage-panel {
+    .stage-phone {
         display: none;
+    }
+
+    .app-side {
+        display: none;
+    }
+
+    .app-layout {
+        grid-template-columns: 1fr;
     }
 
     .stage-browser {
@@ -2540,7 +2760,8 @@ textarea {
     .js .card .sk,
     .js .step h3,
     .js .step p,
-    .js .story-step {
+    .js .story-step,
+    .js .feature-visual .reminders li {
         opacity: 1;
         transform: none;
     }

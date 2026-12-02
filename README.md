@@ -20,8 +20,9 @@ python -m http.server 8000
 ## Estructura
 
 - `index.html` — portada.
-- `servicios.html` — desarrollo web y sistemas a medida.
-- `ana.html` — ANA AI.
+- `web.html` — desarrollo web a medida.
+- `sistemas.html` — sistemas y apps empresariales.
+- `ana.html` — ANA AI: organización empresarial y kiosko inteligente.
 - `assets/css/styles.css` — estilos; colores y tamaños de marca en `:root`.
 - `assets/js/boot.js` — marca que hay JavaScript (sin él todo el contenido se ve igual).
 - `assets/js/main.js` — navegación, animaciones de scroll, efectos de cursor y formulario.
@@ -31,8 +32,8 @@ python -m http.server 8000
 - `almacen/` — registro de solicitudes; bloqueado al navegador (ver `almacen/LEEME.md`).
 - `.htaccess` — cabeceras de seguridad y compresión (Apache).
 
-La cabecera, el pie y el bloque de contacto están repetidos en las tres páginas:
-un cambio en cualquiera de ellos hay que hacerlo en los tres archivos.
+La cabecera, el pie y el bloque de contacto están repetidos en las cuatro páginas:
+un cambio en cualquiera de ellos hay que hacerlo en los cuatro archivos.
 
 ## Conectar el formulario al correo
 
