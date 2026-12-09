@@ -6,23 +6,23 @@
  *
  *  - Se traza solo al cargar: cada anillo se despliega y su trazo se dibuja
  *    de un extremo al otro, del interior al exterior.
- *  - En reposo respira: los anillos se mecen, los recorren paquetes de datos
- *    con estela y un núcleo de luz late en el centro.
- *  - Presta atención: cuando el cursor se acerca, los anillos se alinean en el
- *    logo exacto, el núcleo se enciende y los datos se aceleran. Los puntos se
- *    apartan a su paso y un clic lanza una onda que recorre el conjunto.
+ *  - En reposo se queda quieto: es el logo exacto, sin movimiento.
+ *  - Sólo se anima con el cursor: al acercarse, el conjunto se inclina hacia
+ *    él, respira, lo recorren paquetes de datos con estela y el núcleo se
+ *    enciende y late. Los puntos se apartan a su paso y un clic lanza una onda.
+ *    Al alejarse, todo vuelve a quedarse quieto.
  *  - Tiene profundidad real: cada anillo vive en su propio plano, hay polvo de
  *    bits al fondo y, al hacer scroll, la cámara los atraviesa hacia el núcleo.
  */
 
 // Geometría del isotipo en un lienzo de 860 × 860 (radio, centro del arco y
-// media apertura en grados), más el carácter de cada anillo: cuánto se mece,
-// cuántos paquetes lo recorren y desde qué pliegue se despliega al cargar.
+// media apertura en grados), más el carácter de cada anillo: cuántos paquetes
+// lo recorren (con el cursor cerca) y desde qué pliegue se despliega al cargar.
 const RINGS = [
-    { r: 122, centre: 0, half: 53, swing: 0.62, swingSpeed: 0.31, pulses: 1, pulseSpeed: 0.24, foldX: 1.9, foldY: -1.2 },
-    { r: 217, centre: 90, half: 74.5, swing: -0.44, swingSpeed: 0.24, pulses: 1, pulseSpeed: -0.17, foldX: -1.4, foldY: 1.5 },
-    { r: 309, centre: 0, half: 76.7, swing: 0.3, swingSpeed: 0.19, pulses: 2, pulseSpeed: 0.13, foldX: 1.1, foldY: 1.0 },
-    { r: 403, centre: 90, half: 82.2, swing: -0.2, swingSpeed: 0.15, pulses: 2, pulseSpeed: -0.095, foldX: -0.8, foldY: -0.7 },
+    { r: 122, centre: 0, half: 53, pulses: 1, pulseSpeed: 0.24, foldX: 1.9, foldY: -1.2 },
+    { r: 217, centre: 90, half: 74.5, pulses: 1, pulseSpeed: -0.17, foldX: -1.4, foldY: 1.5 },
+    { r: 309, centre: 0, half: 76.7, pulses: 2, pulseSpeed: 0.13, foldX: 1.1, foldY: 1.0 },
+    { r: 403, centre: 90, half: 82.2, pulses: 2, pulseSpeed: -0.095, foldX: -0.8, foldY: -0.7 },
 ];
 
 const LOGO_HALF = 430;
@@ -170,6 +170,10 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
     let visible = true;
     let startTime = 0;
     let lastTime = 0;
+    // Reloj que sólo avanza con el cursor cerca: lo que respira o deriva usa este
+    // tiempo, así en reposo no se mueve nada.
+    let liveClock = 0;
+    let idleFrames = 0;
 
     function allocate() {
         const narrow = width < 600;
@@ -224,7 +228,10 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
         canvas.height = Math.round(height * dpr);
 
         if (!count || wasNarrow !== width < 600) allocate();
-        if (!running) draw(performance.now());
+        // Cambiar el tamaño borra el lienzo: se redibuja (con estela hacen falta
+        // varios fotogramas para recuperar la opacidad, por eso se reanuda el bucle).
+        if (reducedMotion) draw(performance.now());
+        else if (!running && startTime) start();
     }
 
     function readProgress() {
@@ -269,15 +276,18 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
             wanted = clamp01((ATTENTION_REACH - distance) / (ATTENTION_REACH - 0.7));
         }
         attention += (wanted - attention) * Math.min(1, 0.05 * dt);
+        if (attention < 0.001 && wanted === 0) attention = 0;
+        liveClock += attention * seconds;
+        const live = liveClock;
 
         // Inclinación con muelle: tiene inercia y un ligero rebote, no sigue en seco.
-        tilt.vx = (tilt.vx + (tilt.targetX - tilt.x) * 0.022 * dt) * 0.86;
-        tilt.vy = (tilt.vy + (tilt.targetY - tilt.y) * 0.022 * dt) * 0.86;
+        // Sólo se inclina con el cursor cerca; lejos vuelve de frente.
+        tilt.vx = (tilt.vx + (tilt.targetX * attention - tilt.x) * 0.022 * dt) * 0.86;
+        tilt.vy = (tilt.vy + (tilt.targetY * attention - tilt.y) * 0.022 * dt) * 0.86;
         tilt.x += tilt.vx * dt;
         tilt.y += tilt.vy * dt;
 
         // Estado de cada anillo para este fotograma.
-        const calm = 1 - attention * 0.88;
         const ringState = RINGS.map((ring, i) => {
             const since = elapsed - 0.2 - i * INTRO_STAGGER;
             const fold = reducedMotion ? 0 : 1 - easeOutExpo(clamp01(since / INTRO_UNFOLD));
@@ -286,13 +296,12 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
             const direction = i % 2 ? -1 : 1;
             const restZ = (1.5 - i) * LAYER_DEPTH;
 
-            if (!reducedMotion) pulsePhase[i] += ring.pulseSpeed * (1 + attention * 2.2) * seconds;
+            if (!reducedMotion) pulsePhase[i] += ring.pulseSpeed * 3.2 * attention * seconds;
 
-            const ax = fold * ring.foldX + 0.07 * calm * Math.sin(elapsed * 0.5 + i * 1.3) + tilt.x * depth;
-            const ay = fold * ring.foldY + 0.07 * calm * Math.cos(elapsed * 0.43 + i * 2.1) + tilt.y * depth;
-            // Se mece alrededor de su sitio en el logo; con atención, se queda en él.
-            const rz = (reducedMotion ? 0 : ring.swing * calm * Math.sin(elapsed * ring.swingSpeed))
-                + direction * (fold * 1.6 + flight * 0.7);
+            const ax = fold * ring.foldX + tilt.x * depth;
+            const ay = fold * ring.foldY + tilt.y * depth;
+            // Siempre en su sitio exacto del logo; sólo gira al desplegarse y en el vuelo.
+            const rz = direction * (fold * 1.6 + flight * 0.7);
             return {
                 cosX: Math.cos(ax), sinX: Math.sin(ax),
                 cosY: Math.cos(ay), sinY: Math.sin(ay),
@@ -307,7 +316,7 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
                 phase: pulsePhase[i],
                 pulses: ring.pulses,
                 forward: ring.pulseSpeed > 0,
-                breathPhase: elapsed * 0.8 - i,
+                breathPhase: live * 0.8 - i,
             };
         });
 
@@ -331,7 +340,7 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
             if (appear <= 0) continue;
 
             const angle = angleOf[i];
-            const breath = reducedMotion ? 1 : 1 + 0.011 * Math.sin(2 * angle - state.breathPhase);
+            const breath = reducedMotion ? 1 : 1 + 0.011 * attention * Math.sin(2 * angle - state.breathPhase);
             const r = radiusOf[i] * state.planeScale * breath;
 
             // Giro del anillo sobre su eje y proyección a pantalla.
@@ -396,7 +405,7 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
                 const tail = 1 - behind;
                 const tail2 = tail * tail;
                 const tail4 = tail2 * tail2;
-                pulse = tail4 * tail4 * tail2;
+                pulse = tail4 * tail4 * tail2 * attention;
             }
 
             // Se mide respecto al plano del anillo: en reposo todos brillan igual.
@@ -422,7 +431,7 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
 
         // Polvo de bits: da fondo en reposo y sensación de velocidad en el vuelo.
         if (!reducedMotion) {
-            const travel = flight * flight * FLIGHT_TRAVEL + elapsed * DUST_DRIFT;
+            const travel = flight * flight * FLIGHT_TRAVEL + live * DUST_DRIFT;
             const dustIn = clamp01((elapsed - 1.2) / 2);
             for (let i = 0; i < dustCount; i++) {
                 const wrapped = (dustZ[i] + travel) % DUST_SPAN;
@@ -452,10 +461,10 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
             ctx.globalCompositeOperation = 'source-over';
         }
 
-        // Núcleo: late en reposo, se enciende con la atención y, en el vuelo,
+        // Núcleo: quieto en reposo; con el cursor se enciende y late. En el vuelo
         // crece hasta que se entra en él.
         const coreIn = reducedMotion ? 1 : clamp01((elapsed - 1.4) / 1.6);
-        const beat = reducedMotion ? 0 : 0.5 + 0.5 * Math.sin(elapsed * 1.7);
+        const beat = reducedMotion ? 0 : (0.5 + 0.5 * Math.sin(live * 1.7)) * attention;
         const coreRadius = radiusPx * (0.34 + 0.05 * beat + attention * 0.14) * (1 + flight * 5);
         const coreAlpha = (0.2 + 0.1 * beat + attention * 0.5) * coreIn * clamp01((1 - flight) * 1.6);
         ctx.globalCompositeOperation = 'lighter';
@@ -508,7 +517,30 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
             running = false;
             return;
         }
+        // En reposo (entrada terminada, cursor lejos, sin ondas ni puntos
+        // desplazados) el dibujo no cambia: se deja el último fotograma y el
+        // bucle se detiene hasta que vuelva el cursor, un clic o el scroll.
+        if (arrived && isSettled(now)) {
+            idleFrames += 1;
+            if (idleFrames > 40) {
+                running = false;
+                return;
+            }
+        } else {
+            idleFrames = 0;
+        }
         requestAnimationFrame(loop);
+    }
+
+    function isSettled(now) {
+        const introEnd = 0.2 + (RINGS.length - 1) * INTRO_STAGGER + Math.max(INTRO_DRAW, INTRO_UNFOLD) + 1.6;
+        if ((now - startTime) / 1000 < introEnd + 2) return false;
+        if (attention > 0 || shocks.length) return false;
+        if (Math.abs(tilt.x) + Math.abs(tilt.y) + Math.abs(tilt.vx) + Math.abs(tilt.vy) > 0.0005) return false;
+        for (let i = 0; i < count; i++) {
+            if (Math.abs(offX[i]) + Math.abs(offY[i]) > 0.05) return false;
+        }
+        return true;
     }
 
     function start() {
@@ -530,6 +562,7 @@ export function initRings(canvas, { reducedMotion = false, getProgress } = {}) {
         pointer.active = true;
         tilt.targetX = -(event.clientY / Math.max(1, height) - 0.5) * 0.5;
         tilt.targetY = (event.clientX / Math.max(1, width) - 0.5) * 0.62;
+        start();
     }
 
     function onPointerLeave() {
