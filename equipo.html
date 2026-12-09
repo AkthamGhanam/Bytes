@@ -3,25 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Equipo y fundadores | Bytes Technology</title>
-    <meta name="description" content="Conoce a las personas detrás de Bytes Technology: sus fundadores, cómo nació la empresa entre Colombia y Venezuela y su equipo.">
-    <meta name="theme-color" content="#f3f1ec">
-    <meta name="color-scheme" content="light">
+    <title>Equipo | Bytes Technology</title>
+    <meta name="description" content="Conoce a las personas detrás de Bytes Technology: sus fundadores, su equipo y cómo nació la empresa entre Colombia y Venezuela.">
+    <meta name="theme-color" content="#050706">
+    <meta name="color-scheme" content="dark">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Bytes Technology">
-    <meta property="og:title" content="Equipo y fundadores — Bytes Technology">
-    <meta property="og:description" content="Conoce a las personas detrás de Bytes Technology: sus fundadores, cómo nació la empresa entre Colombia y Venezuela y su equipo.">
+    <meta property="og:title" content="Equipo — Bytes Technology">
+    <meta property="og:description" content="Conoce a las personas detrás de Bytes Technology: sus fundadores, su equipo y cómo nació la empresa entre Colombia y Venezuela.">
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/ana.css">
     <script src="assets/js/boot.js"></script>
 </head>
-<body class="page-ana page-equipo">
-    <!-- Sprite: logo, flechas e iconos. Se dibujan una vez y se reutilizan -->
+<body>
+    <!-- Sprite del logo: el isotipo y el texto se dibujan una vez y se reutilizan -->
     <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
         <symbol id="iso" viewBox="0 0 860 860">
             <g fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round">
@@ -40,42 +39,6 @@
         <symbol id="check" viewBox="0 0 16 16">
             <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
-        <symbol id="i-chat" viewBox="0 0 24 24">
-            <path d="M7 9h10M7 13h6M5 19l1.4-3.3A8 8 0 1 1 12 20H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="i-cal" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></g>
-        </symbol>
-        <symbol id="i-bell" viewBox="0 0 24 24">
-            <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-        </symbol>
-        <symbol id="i-building" viewBox="0 0 24 24">
-            <path d="M4 20.5h16M6 20.5V5.5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 15 5.5v15M15 10h3a1.5 1.5 0 0 1 1.5 1.5v9M9 8h3M9 12h3M9 16h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="i-box" viewBox="0 0 24 24">
-            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="i-users" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 5.5"/></g>
-        </symbol>
-        <symbol id="i-mic" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></g>
-        </symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24">
-            <path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </symbol>
-        <symbol id="i-mute" viewBox="0 0 24 24">
-            <path d="M4 9.5h3l4.5-4v13L7 14.5H4zM16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="i-chev-l" viewBox="0 0 24 24">
-            <path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-        <symbol id="i-chev-r" viewBox="0 0 24 24">
-            <path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
         <symbol id="i-ig" viewBox="0 0 24 24">
             <g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></g>
         </symbol>
@@ -88,6 +51,8 @@
     </svg>
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
     <header class="site-header" id="site-header">
         <div class="nav-bar">
@@ -130,53 +95,48 @@
 
     <main id="contenido">
 
-        <!-- ======================= PORTADA ======================= -->
-        <section class="orb-hero orb-hero-equipo" aria-labelledby="page-title">
-            <div class="orb-hero-panel">
-                <div class="orb-hero-glow" aria-hidden="true"></div>
-                <div class="orb-hero-top hero-fade d0">
-                    <p class="orb-crumb">Bytes Technology <span aria-hidden="true">•</span> Colombia — Venezuela</p>
-                </div>
-                <div class="orb-hero-copy">
-                    <p class="orb-chip orb-chip-noche hero-fade d0"><svg aria-hidden="true"><use href="#i-users"/></svg>Quiénes somos</p>
-                    <h1 class="orb-equipo-titulo hero-fade d1" id="page-title">Las personas detrás de <em>Bytes</em>.</h1>
-                    <p class="orb-teaser hero-fade d2">
-                        Nos conocimos en 2021 en grupos de programadores y en 2023 fundamos
-                        Bytes Technology entre Colombia y Venezuela con una idea simple:
-                        que el software hecho desde aquí no tiene por qué pedir permiso para
-                        competir con el de cualquier otra parte.
-                    </p>
-                    <p class="orb-actions hero-fade d3">
-                        <a class="orb-btn orb-btn-durazno" href="#contacto"><svg aria-hidden="true"><use href="#i-chat"/></svg>Trabaja con nosotros</a>
-                        <a class="orb-btn orb-btn-vidrio" href="ana.html">Conoce a ANA <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-                    </p>
+        <!-- ======================= CABECERA DE PÁGINA ======================= -->
+        <section class="page-hero page-hero-solo" aria-labelledby="page-title">
+            <div class="page-hero-glow" aria-hidden="true"></div>
+            <div class="container">
+                <p class="eyebrow center hero-fade d0">Quiénes somos</p>
+                <h1 class="page-title" id="page-title">
+                    <span class="line"><span class="d1">Las personas</span></span>
+                    <span class="line"><span class="d2 grad">detrás de Bytes.</span></span>
+                </h1>
+                <p class="page-lead hero-fade d3">
+                    Nos conocimos en 2021 en grupos de programadores y en 2023 fundamos
+                    Bytes Technology entre Colombia y Venezuela con una idea simple:
+                    que el software hecho desde aquí no tiene por qué pedir permiso para
+                    competir con el de cualquier otra parte.
+                </p>
+                <div class="page-cta hero-fade d4">
+                    <a class="btn btn-light" href="#contacto">Trabaja con nosotros <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                    <a class="btn btn-ghost" href="ana.html">Conoce a ANA</a>
                 </div>
             </div>
         </section>
 
-        <!-- ======================= FUNDADORES Y EQUIPO ======================= -->
-        <section class="orb-block" id="equipo" aria-label="Fundadores y equipo">
+        <!-- ======================= NOSOTROS ======================= -->
+        <section class="block people-block" id="nosotros" aria-labelledby="people-title">
             <div class="container">
-                <h3 class="orb-subtitulo reveal">Fundadores</h3>
-                <div class="orb-fundadores">
-                    <article class="orb-card orb-fundador reveal">
-                        <figure class="orb-retrato menta">
+                <header class="section-head">
+                    <p class="eyebrow reveal">Nosotros</p>
+                    <h2 class="section-title reveal" id="people-title">Quienes hacen<br><span class="soft">Bytes posible.</span></h2>
+                </header>
+
+                <div class="people" data-spotlight-group>
+                    <article class="card person reveal" data-spotlight>
+                        <figure class="person-photo">
                             <img src="assets/img/equipo/fundador-1.webp" alt="Retrato de Aktham Abel, cofundador y CEO de Bytes"
                                  width="900" height="1200" loading="lazy" decoding="async">
                         </figure>
-                        <div class="orb-persona">
-                            <p class="orb-rol">Cofundador · CEO</p>
-                            <h4 class="orb-nombre">Aktham Abel</h4>
-                            <p class="orb-bio">
-                                Nacido en Venezuela, es la persona que lleva a Bytes a nuevas ligas.
-                                Con su liderazgo, busca llevar los productos y la arquitectura de la
-                                empresa a los más altos estándares, en beneficio de nuestros clientes
-                                y de la sociedad.
-                            </p>
-                            <ul class="orb-pills" role="list">
-                                <li>Responsable</li><li>Líder</li><li>Inteligente</li>
-                            </ul>
-                            <ul class="orb-redes" role="list">
+                        <div class="person-body">
+                            <p class="tag mono">Cofundador · CEO</p>
+                            <h3>Aktham Abel</h3>
+                            <p class="person-bio">Nacido en Venezuela, es la persona que lleva a Bytes a nuevas ligas. Con su liderazgo, busca llevar los productos y la arquitectura de la empresa a los más altos estándares, en beneficio de nuestros clientes y de la sociedad.</p>
+                            <ul class="chips" role="list"><li>Responsable</li><li>Líder</li><li>Inteligente</li></ul>
+                            <ul class="person-social" role="list">
                                 <li><a href="https://www.instagram.com/aktham.abel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Aktham Abel"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
                                 <li><a href="https://github.com/CodeGenius-Aktham" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Aktham Abel"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></li>
                                 <li><a href="mailto:iabelghanam@gmail.com" aria-label="Correo de Aktham Abel"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
@@ -184,91 +144,35 @@
                         </div>
                     </article>
 
-                    <article class="orb-card orb-fundador reveal i1">
-                        <figure class="orb-retrato durazno">
+                    <article class="card person reveal i1" data-spotlight>
+                        <figure class="person-photo">
                             <img src="assets/img/equipo/fundador-2.webp" alt="Retrato de Juan Camilo, cofundador y CTO de Bytes"
                                  width="900" height="1200" loading="lazy" decoding="async">
                         </figure>
-                        <div class="orb-persona">
-                            <p class="orb-rol">Cofundador · CTO</p>
-                            <h4 class="orb-nombre">Juan Camilo</h4>
-                            <p class="orb-bio">
-                                Investigador bogotano con un fuerte sentido de la innovación.
-                                Busca construir una frontera digital que revolucione la
-                                condición humana, modernizando la sociedad latinoamericana.
-                            </p>
-                            <ul class="orb-pills" role="list">
-                                <li>Innovador</li><li>Crítico</li><li>Revolucionario</li>
-                            </ul>
-                            <ul class="orb-redes" role="list">
+                        <div class="person-body">
+                            <p class="tag mono">Cofundador · CTO</p>
+                            <h3>Juan Camilo</h3>
+                            <p class="person-bio">Investigador bogotano con un fuerte sentido de la innovación. Busca construir una frontera digital que revolucione la condición humana, modernizando la sociedad latinoamericana.</p>
+                            <ul class="chips" role="list"><li>Innovador</li><li>Crítico</li><li>Revolucionario</li></ul>
+                            <ul class="person-social" role="list">
                                 <li><a href="https://www.instagram.com/camilomunozb_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Juan Camilo"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
                                 <li><a href="https://github.com/CamiloMunozb1" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Juan Camilo"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></li>
                                 <li><a href="mailto:camilomunozb203@gmail.com" aria-label="Correo de Juan Camilo"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                             </ul>
                         </div>
                     </article>
-                </div>
 
-                <!-- Cómo nació Bytes: línea de tiempo -->
-                <div class="orb-historia">
-                    <h3 class="orb-subtitulo reveal">Cómo nació Bytes</h3>
-                    <ol class="orb-linea" role="list">
-                        <li class="orb-hito reveal">
-                            <span class="orb-anio">2021</span>
-                            <p class="orb-hito-tag">Origen</p>
-                            <h4>Nos conocimos</h4>
-                            <p>Coincidimos en grupos de programadores. Sin oficina ni plan de negocio: solo la misma obsesión por construir bien y la certeza de que juntos llegaríamos más lejos.</p>
-                        </li>
-                        <li class="orb-hito reveal i1">
-                            <span class="orb-anio">2022</span>
-                            <p class="orb-hito-tag">Primeros proyectos</p>
-                            <h4>Trabajar en conjunto</h4>
-                            <p>Empezamos a trabajar juntos liderando proyectos de páginas web y sistemas para clientes de todo el mundo. Ahí nació nuestra forma de hacer las cosas.</p>
-                        </li>
-                        <li class="orb-hito reveal i2">
-                            <span class="orb-anio">2023</span>
-                            <p class="orb-hito-tag">Fundación</p>
-                            <h4>Nace Bytes Technology</h4>
-                            <p>Buscamos formalizar nuestro trabajo y creamos una empresa. Hoy se llama Bytes Technology y conserva el mismo estándar con el que empezamos.</p>
-                        </li>
-                        <li class="orb-hito reveal">
-                            <span class="orb-anio">2024</span>
-                            <p class="orb-hito-tag">Propósito</p>
-                            <h4>Un fin en común</h4>
-                            <p>Buscamos el punto en el que nuestro trabajo cobrara sentido por un fin en común. Decidimos poner todo el proyecto detrás de una sola apuesta: ANA AI.</p>
-                        </li>
-                        <li class="orb-hito reveal i1">
-                            <span class="orb-anio">2025</span>
-                            <p class="orb-hito-tag">MVP</p>
-                            <h4>La demo de ANA</h4>
-                            <p>Creamos el MVP y la demo de ANA AI: la primera versión funcional de nuestra inteligencia artificial, lista para mostrarse y ponerse a prueba.</p>
-                        </li>
-                        <li class="orb-hito orb-hito-hoy reveal i2">
-                            <span class="orb-anio">2026</span>
-                            <p class="orb-hito-tag">Actualidad</p>
-                            <h4>Terminar y crecer</h4>
-                            <p>Estamos terminando ANA AI y haciéndola crecer. El objetivo es el mismo desde 2021: que el software hecho desde aquí compita con el de cualquier parte.</p>
-                        </li>
-                    </ol>
-                </div>
-
-                <!-- Equipo -->
-                <h3 class="orb-subtitulo reveal">Nuestro equipo</h3>
-                <div class="orb-fundadores">
-                    <article class="orb-card orb-fundador reveal">
-                        <figure class="orb-retrato menta">
-                            <img src="assets/img/equipo/equipo-1.webp" alt="Retrato de Ronac Manrique, del equipo de Bytes"
+                    <article class="card person reveal i2" data-spotlight>
+                        <figure class="person-photo">
+                            <img src="assets/img/equipo/equipo-1.webp" alt="Retrato de Ronac Manrique, CMO de Bytes"
                                  width="900" height="1198" loading="lazy" decoding="async">
                         </figure>
-                        <div class="orb-persona">
-                            <p class="orb-rol">CMO · Centro de Comunicación</p>
-                            <h4 class="orb-nombre">Ronac Manrique</h4>
-                            <p class="orb-bio">
-                                A cargo de toda la comunicación de Bytes Technology. Con sus habilidades
-                                ha fortalecido cómo se percibe Bytes y cómo se siente realmente serlo.
-                            </p>
-                            <ul class="orb-pills" role="list"><li>Orador</li><li>Detallista</li><li>Enfoque</li></ul>
-                            <ul class="orb-redes" role="list">
+                        <div class="person-body">
+                            <p class="tag mono">CMO · Comunicación</p>
+                            <h3>Ronac Manrique</h3>
+                            <p class="person-bio">A cargo de toda la comunicación de Bytes Technology. Con sus habilidades ha fortalecido cómo se percibe Bytes y cómo se siente realmente serlo.</p>
+                            <ul class="chips" role="list"><li>Orador</li><li>Detallista</li><li>Enfoque</li></ul>
+                            <ul class="person-social" role="list">
                                 <li><a href="https://www.instagram.com/ronac.manrique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Ronac Manrique"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
                                 <li><a href="mailto:enriquepalencia2609@gmail.com" aria-label="Correo de Ronac Manrique"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                             </ul>
@@ -278,25 +182,89 @@
             </div>
         </section>
 
-        <!-- ======================= CONTACTO ======================= -->
-        <section class="orb-block orb-contacto" id="contacto" aria-labelledby="contact-title">
-            <div class="container orb-contacto-grid">
-                <div class="orb-contacto-copy">
-                    <p class="orb-chip reveal"><svg aria-hidden="true"><use href="#i-mail"/></svg>Contacto</p>
-                    <h2 class="orb-title reveal" id="contact-title">Construyamos algo <em>juntos</em>.</h2>
-                    <p class="orb-lead reveal">Cuéntanos qué necesitas y el equipo de Bytes se pondrá en contacto contigo.</p>
-                    <ul class="orb-directo reveal" role="list">
-                        <li><span>Correo</span><a href="mailto:contactosbytes@gmail.com">contactosbytes@gmail.com</a></li>
-                        <li><span>Instagram</span><a href="https://www.instagram.com/bytes_technology/" target="_blank" rel="noopener noreferrer">@bytes_technology</a></li>
-                        <li><span>Respuesta</span><b>En menos de 24 horas</b></li>
+        <!-- ======================= CÓMO NACIÓ BYTES ======================= -->
+        <section class="journey" id="historia" aria-labelledby="journey-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow reveal">Cómo nació Bytes</p>
+                    <h2 class="section-title reveal" id="journey-title">De una idea<br><span class="soft">a un estándar.</span></h2>
+                </header>
+
+                <ol class="years" role="list">
+                    <li class="year reveal">
+                        <span class="year-num" aria-hidden="true">2021</span>
+                        <div class="year-body">
+                            <p class="tag mono"><span class="visually-hidden">2021 — </span>Origen</p>
+                            <h3>Nos conocimos</h3>
+                            <p>Coincidimos en grupos de programadores. Sin oficina ni plan de negocio: solo la misma obsesión por construir bien y la certeza de que juntos llegaríamos más lejos.</p>
+                        </div>
+                    </li>
+                    <li class="year reveal">
+                        <span class="year-num" aria-hidden="true">2022</span>
+                        <div class="year-body">
+                            <p class="tag mono"><span class="visually-hidden">2022 — </span>Primeros proyectos</p>
+                            <h3>Trabajar en conjunto</h3>
+                            <p>Empezamos a trabajar juntos liderando proyectos de páginas web y sistemas para clientes de todo el mundo. Ahí nació nuestra forma de hacer las cosas.</p>
+                        </div>
+                    </li>
+                    <li class="year reveal">
+                        <span class="year-num" aria-hidden="true">2023</span>
+                        <div class="year-body">
+                            <p class="tag mono"><span class="visually-hidden">2023 — </span>Fundación</p>
+                            <h3>Nace Bytes Technology</h3>
+                            <p>Buscamos formalizar nuestro trabajo y creamos una empresa. Hoy se llama Bytes Technology y conserva el mismo estándar con el que empezamos.</p>
+                        </div>
+                    </li>
+                    <li class="year reveal">
+                        <span class="year-num" aria-hidden="true">2024</span>
+                        <div class="year-body">
+                            <p class="tag mono"><span class="visually-hidden">2024 — </span>Propósito</p>
+                            <h3>Un fin en común</h3>
+                            <p>Buscamos el punto en el que nuestro trabajo cobrara sentido por un fin en común. Decidimos poner todo el proyecto detrás de una sola apuesta: ANA AI.</p>
+                        </div>
+                    </li>
+                    <li class="year reveal">
+                        <span class="year-num" aria-hidden="true">2025</span>
+                        <div class="year-body">
+                            <p class="tag mono"><span class="visually-hidden">2025 — </span>MVP</p>
+                            <h3>La demo de ANA</h3>
+                            <p>Creamos el MVP y la demo de ANA AI: la primera versión funcional de nuestra inteligencia artificial, lista para mostrarse y ponerse a prueba.</p>
+                        </div>
+                    </li>
+                    <li class="year reveal">
+                        <span class="year-num" aria-hidden="true">2026</span>
+                        <div class="year-body">
+                            <p class="tag mono"><span class="visually-hidden">2026 — </span>Actualidad</p>
+                            <h3>Terminar y crecer</h3>
+                            <p>Estamos terminando ANA AI y haciéndola crecer. El objetivo es el mismo desde 2021: que el software hecho desde aquí compita con el de cualquier parte.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="contact" id="contacto" aria-labelledby="contact-title">
+            <svg class="contact-rings" viewBox="0 0 860 860" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path class="o o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
+                    <path class="o o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
+                    <path class="o o3" d="M501.1 129.3A309 309 0 0 1 501.1 730.7M358.9 730.7A309 309 0 0 1 358.9 129.3"/>
+                    <path class="o o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
+                </g>
+            </svg>
+            <div class="container contact-grid">
+                <div class="contact-copy">
+                    <p class="eyebrow reveal">Contacto</p>
+                    <h2 class="contact-title reveal" id="contact-title">Construyamos<br><span class="grad">algo juntos.</span></h2>
+                    <p class="contact-lead reveal">Cuéntanos qué necesitas y el equipo de Bytes se pondrá en contacto contigo.</p>
+                    <ul class="contact-direct reveal" role="list">
+                        <li><span class="mono">Correo</span><a href="mailto:contactosbytes@gmail.com">contactosbytes@gmail.com</a></li>
+                        <li><span class="mono">Instagram</span><a href="https://www.instagram.com/bytes_technology/" target="_blank" rel="noopener noreferrer">@bytes_technology</a></li>
+                        <li><span class="mono">Respuesta</span><span>En menos de 24 horas</span></li>
                     </ul>
                 </div>
 
-                <form class="orb-card orb-form reveal" action="contacto.php" method="post" data-contact-form>
-                    <div class="orb-form-marca">
-                        <svg aria-hidden="true"><use href="#iso"/></svg>
-                        <div><b>Escríbenos</b><small>Te escribe el equipo de Bytes</small></div>
-                    </div>
+                <form class="contact-form reveal" action="contacto.php" method="post" data-contact-form>
                     <input type="hidden" name="_origen" value="Equipo">
                     <!-- Trampa antispam: invisible para las personas, los bots la rellenan. -->
                     <div class="hp" aria-hidden="true">
@@ -319,10 +287,10 @@
                         <label for="c-servicio">¿Qué necesitas?</label>
                         <div class="select">
                             <select id="c-servicio" name="Servicio">
-                                <option>Desarrollo web</option>
-                                <option>Sistema o app a medida</option>
-                                <option>ANA AI</option>
-                                <option selected>Aún no lo sé</option>
+                                    <option>Desarrollo web</option>
+                                    <option>Sistema o app a medida</option>
+                                    <option>ANA AI</option>
+                                    <option selected>Aún no lo sé</option>
                             </select>
                         </div>
                     </div>
@@ -333,12 +301,14 @@
 
                     <div class="form-foot">
                         <p class="form-note">Usamos estos datos únicamente para responder a tu solicitud.</p>
-                        <button type="submit" class="orb-btn orb-btn-noche">Enviar solicitud <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                        <button type="submit" class="btn btn-accent">Enviar solicitud <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
                     </div>
                     <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
+
+        </div><!-- /.sheet -->
     </main>
 
     <footer class="site-footer">

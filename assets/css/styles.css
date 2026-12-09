@@ -2153,6 +2153,130 @@ textarea {
     top: 120px;
 }
 
+/* ---------- Equipo (equipo.html) ---------- */
+/* Portada sin escenario debajo: deja aire antes de la primera sección */
+.page-hero-solo {
+    padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+/* Sin el escenario 3D que la tapa, la luz se funde hacia abajo en vez de cortarse */
+.page-hero-solo .page-hero-glow {
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.people-block {
+    padding-top: calc(var(--section) * 0.45);
+}
+
+.people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.person {
+    padding: 10px;
+}
+
+/* Recorte sin fondo sobre un marco oscuro con luz verde desde abajo */
+.person-photo {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.6;
+    border-radius: calc(var(--radius) - 8px);
+    background:
+        radial-gradient(70% 55% at 50% 100%, rgba(var(--accent-rgb), 0.28), transparent 72%),
+        radial-gradient(60% 45% at 50% 30%, rgba(255, 255, 255, 0.06), transparent 70%),
+        linear-gradient(180deg, #121812 0%, #0b100c 100%);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.person-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transform-origin: 50% 100%;
+    transition: transform 0.9s var(--ease);
+}
+
+.person:hover .person-photo img {
+    transform: scale(1.035);
+}
+
+.person-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(18px, 2vw, 26px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px);
+}
+
+.person h3 {
+    margin-top: 12px;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+.person-bio {
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.person .chips {
+    margin-top: 18px;
+}
+
+.person-social {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.person-social a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.person-social a:hover {
+    background: var(--accent);
+    box-shadow: none;
+    color: #04130a;
+}
+
+.person-social svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 1000px) {
+    .people {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .people {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ---------- 12. Contacto ---------- */
 .contact {
     position: relative;

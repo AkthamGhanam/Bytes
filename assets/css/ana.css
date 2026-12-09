@@ -5,8 +5,8 @@
    Se carga después de styles.css y sólo en ana.html (body.page-ana).
    Índice: 1. Fuentes y tokens  2. Cabecera y pie  3. Portada (rótulo ANA)
            4. Piezas comunes    5. Organización y kiosko  6. Capas
-           7. Capacidades       8. Equipo        9. Contacto
-          10. Pantallas         11. Movimiento reducido
+           7. Capacidades       8. Contacto
+           9. Pantallas         10. Movimiento reducido
    ========================================================================== */
 
 /* ---------- 1. Fuentes y tokens ---------- */
@@ -302,44 +302,6 @@ html:has(body.page-ana) {
 @keyframes orb-latido {
     70% { box-shadow: 0 0 0 9px rgba(134, 220, 188, 0); }
     100% { box-shadow: 0 0 0 0 rgba(134, 220, 188, 0); }
-}
-
-/* Portada de la página de equipo: el mismo panel noche, más bajo y con titular */
-.orb-hero-equipo {
-    display: flex;
-    padding: 84px clamp(10px, 1.4vw, 18px) 0;
-}
-
-.orb-hero-equipo .orb-hero-panel {
-    min-height: min(80svh, 760px);
-}
-
-.orb-equipo-titulo {
-    margin-top: 22px;
-    font-size: clamp(2.6rem, 7vw, 6rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-}
-
-.orb-equipo-titulo em {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--menta);
-}
-
-.orb-chip.orb-chip-noche {
-    background: rgba(232, 243, 239, 0.08);
-    box-shadow: inset 0 0 0 1px rgba(232, 243, 239, 0.18);
-    color: var(--noche-texto);
-}
-
-.orb-chip-noche svg {
-    background: rgba(134, 220, 188, 0.18);
-    color: var(--menta);
 }
 
 /* ---------- 4. Piezas comunes ---------- */
@@ -963,249 +925,7 @@ html:has(body.page-ana) {
     color: var(--texto-suave);
 }
 
-/* ---------- 8. Equipo ---------- */
-.orb-subtitulo {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: clamp(36px, 5vw, 64px) 0 18px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-}
-
-.orb-subtitulo::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line-strong);
-}
-
-.orb-head + .orb-subtitulo,
-.container > .orb-subtitulo:first-child {
-    margin-top: 0;
-}
-
-.orb-fundadores {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.orb-fundador {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    padding: 10px;
-}
-
-.orb-retrato {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    aspect-ratio: 3 / 4;
-    border-radius: 16px;
-}
-
-/* En la tarjeta de fundador la foto ocupa todo el alto de la tarjeta */
-.orb-fundador .orb-retrato {
-    aspect-ratio: auto;
-    min-height: 360px;
-}
-
-.orb-retrato::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(70% 50% at 50% 38%, rgba(255, 255, 255, 0.55), transparent 70%);
-}
-
-.orb-retrato.menta { background: linear-gradient(170deg, #d6f4e8 0%, #9fdcc4 100%); }
-.orb-retrato.durazno { background: linear-gradient(170deg, #fdeadc 0%, #f4b58f 100%); }
-.orb-retrato.crema { background: linear-gradient(170deg, #f8f2e8 0%, #e3d4be 100%); }
-
-.orb-retrato img {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 100%;
-    transform-origin: 50% 100%;
-    transition: transform 0.8s var(--curva);
-}
-
-.orb-card:hover .orb-retrato img {
-    transform: scale(1.035);
-}
-
-.orb-persona {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(16px, 2.2vw, 26px);
-}
-
-.orb-rol {
-    font-size: 0.8125rem;
-    font-weight: 560;
-    color: var(--verde-texto);
-}
-
-.orb-nombre {
-    margin-top: 6px;
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-}
-
-.orb-bio {
-    margin-top: 12px;
-    font-size: 0.95rem;
-    color: var(--texto-suave);
-    text-wrap: pretty;
-}
-
-.orb-redes {
-    display: flex;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 20px;
-}
-
-.orb-redes a {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px var(--borde);
-    color: var(--texto);
-    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
-}
-
-.orb-redes a:hover {
-    background: var(--noche);
-    box-shadow: none;
-    color: #fff;
-}
-
-.orb-redes svg {
-    width: 18px;
-    height: 18px;
-}
-
-/* Línea de tiempo */
-.orb-linea {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.orb-hito {
-    position: relative;
-    padding: 22px 22px 24px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 0 1px var(--borde);
-}
-
-.orb-hito::after {
-    content: "";
-    position: absolute;
-    top: 26px;
-    right: 22px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--menta);
-    box-shadow: 0 0 0 4px var(--verde-suave);
-}
-
-.orb-anio {
-    display: block;
-    font-family: var(--serif);
-    font-size: 2.6rem;
-    font-style: italic;
-    line-height: 1;
-    color: var(--verde);
-}
-
-.orb-hito-tag {
-    margin-top: 14px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--texto-tenue);
-}
-
-.orb-hito h4 {
-    margin-top: 4px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-}
-
-.orb-hito p:last-child {
-    margin-top: 8px;
-    font-size: 0.9rem;
-    color: var(--texto-suave);
-}
-
-.orb-hito-hoy {
-    background: var(--noche);
-    box-shadow: var(--sombra-alta);
-    color: var(--noche-texto);
-}
-
-.orb-hito-hoy .orb-anio {
-    color: var(--durazno);
-}
-
-.orb-hito-hoy .orb-hito-tag,
-.orb-hito-hoy p:last-child {
-    color: var(--noche-suave);
-}
-
-.orb-hito-hoy::after {
-    background: var(--naranja);
-    box-shadow: 0 0 0 4px rgba(243, 154, 100, 0.25);
-}
-
-/* Equipo */
-.orb-equipo {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.orb-miembro {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-}
-
-.orb-miembro .orb-retrato {
-    aspect-ratio: 4 / 4.6;
-}
-
-.orb-miembro .orb-persona {
-    flex: 1;
-    padding: 16px 8px 8px;
-}
-
-.orb-miembro .orb-nombre {
-    font-size: 1.35rem;
-}
-
-.orb-miembro .orb-bio {
-    font-size: 0.9rem;
-}
-
-.orb-miembro .orb-pills li {
-    font-size: 0.75rem;
-}
-
-/* ---------- 9. Contacto ---------- */
+/* ---------- 8. Contacto ---------- */
 .orb-contacto-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -1309,17 +1029,7 @@ html:has(body.page-ana) {
     color: var(--texto);
 }
 
-/* ---------- 10. Pantallas ---------- */
-@media (max-width: 1100px) {
-    .orb-equipo {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .orb-fundadores {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* ---------- 9. Pantallas ---------- */
 @media (max-width: 1000px) {
     .orb-feature,
     .orb-contacto-grid {
@@ -1334,10 +1044,6 @@ html:has(body.page-ana) {
     .orb-bento,
     .orb-capas {
         grid-template-columns: 1fr;
-    }
-
-    .orb-linea {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .orb-proximos {
@@ -1371,22 +1077,6 @@ html:has(body.page-ana) {
         flex: 1 1 auto;
     }
 
-    .orb-fundador {
-        grid-template-columns: 1fr;
-    }
-
-    .orb-fundador .orb-retrato {
-        aspect-ratio: 1 / 1.1;
-        min-height: 0;
-    }
-
-    /* Recorte más cuadrado: se sacrifica la cintura, nunca la cabeza */
-    .orb-retrato img {
-        object-position: 50% 0%;
-    }
-
-    .orb-equipo,
-    .orb-linea,
     .orb-form {
         grid-template-columns: 1fr;
     }
@@ -1426,18 +1116,13 @@ html:has(body.page-ana) {
     }
 }
 
-/* ---------- 11. Movimiento reducido ---------- */
+/* ---------- 10. Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
     .orb-estado span {
         animation: none;
     }
 
-    .orb-btn,
-    .orb-retrato img {
+    .orb-btn {
         transition: none;
-    }
-
-    .orb-card:hover .orb-retrato img {
-        transform: none;
     }
 }
