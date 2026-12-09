@@ -616,6 +616,7 @@ textarea {
 .mobile-menu.is-open a:nth-child(4) { transition-delay: 180ms; }
 .mobile-menu.is-open a:nth-child(5) { transition-delay: 240ms; }
 .mobile-menu.is-open a:nth-child(6) { transition-delay: 300ms; }
+.mobile-menu.is-open a:nth-child(7) { transition-delay: 360ms; }
 
 .mobile-menu-foot {
     font-family: var(--mono);

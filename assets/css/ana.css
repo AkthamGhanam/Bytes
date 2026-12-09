@@ -1,0 +1,1404 @@
+/* ==========================================================================
+   Página de ANA — con el aspecto del panel de ANA (ANA-orb)
+   Fondo crema con brillos menta y durazno, tarjetas blancas redondeadas,
+   bloques "noche" verde azulado, Geist + Instrument Serif en cursiva.
+   Se carga después de styles.css y sólo en ana.html (body.page-ana).
+   Índice: 1. Fuentes y tokens  2. Cabecera y pie  3. Portada (rótulo ANA)
+           4. Piezas comunes    5. Organización y kiosko  6. Capas
+           7. Capacidades       8. Equipo        9. Contacto
+          10. Pantallas         11. Movimiento reducido
+   ========================================================================== */
+
+/* ---------- 1. Fuentes y tokens ---------- */
+@font-face {
+    font-family: "Geist";
+    src: url("../fonts/geist-latin-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/instrument-serif-latin-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+html:has(body.page-ana) {
+    background: #f3f1ec;
+}
+
+.page-ana {
+    /* Paleta de ANA-orb */
+    --fondo: #f3f1ec;
+    --superficie: #ffffff;
+    --superficie-2: #f5f6f3;
+    --borde: #e8ebe6;
+    --texto: #10201c;
+    --texto-suave: #5f6f6a;
+    --texto-tenue: #9aa7a2;
+    --verde: #1f7a64;
+    --verde-oscuro: #17604f;
+    --verde-texto: #17644f;
+    --verde-suave: #e5f3ed;
+    --verde-medio: #cdeadf;
+    --azul: #5b9bd5;
+    --noche: #0f2a25;
+    --noche-2: #173a33;
+    --noche-texto: #e8f3ef;
+    --noche-suave: rgba(232, 243, 239, 0.66);
+    --menta: #86dcbc;
+    --menta-claro: #c8f1e1;
+    --durazno: #f8d2b8;
+    --naranja: #f39a64;
+    --naranja-texto: #5a250a;
+    --logo: #19510a;
+    --sombra: 0 1px 2px rgba(16, 32, 28, 0.04), 0 10px 30px -12px rgba(16, 32, 28, 0.14);
+    --sombra-alta: 0 2px 4px rgba(16, 32, 28, 0.05), 0 22px 44px -18px rgba(16, 32, 28, 0.28);
+    --serif: "Instrument Serif", "Times New Roman", serif;
+    --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Tokens del sitio, en claro: cabecera, pie y formulario los heredan */
+    --bg: #f3f1ec;
+    --surface: #ffffff;
+    --surface-2: #f5f6f3;
+    --text: #10201c;
+    --muted: #5f6f6a;
+    --dim: #9aa7a2;
+    --line: rgba(16, 32, 28, 0.09);
+    --line-strong: rgba(16, 32, 28, 0.16);
+    --accent: #1f7a64;
+    --accent-rgb: 31, 122, 100;
+    --danger: #c2362f;
+    --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    background:
+        radial-gradient(70rem 48rem at -8% -12%, rgba(150, 214, 190, 0.55), transparent 62%),
+        radial-gradient(60rem 50rem at 108% 35%, rgba(246, 214, 191, 0.75), transparent 60%),
+        radial-gradient(50rem 40rem at 40% 115%, rgba(214, 236, 226, 0.7), transparent 65%),
+        var(--fondo);
+    background-attachment: fixed;
+    font-feature-settings: "ss01";
+}
+
+.page-ana ::selection {
+    background: var(--menta);
+    color: var(--noche);
+}
+
+/* ---------- 2. Cabecera y pie ---------- */
+.page-ana .nav-bar,
+.page-ana .is-scrolled .nav-bar,
+.page-ana.menu-open .nav-bar {
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 0 0 1px var(--borde), var(--sombra);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.page-ana .brand:hover .brand-iso {
+    color: var(--verde);
+}
+
+.page-ana .nav-links a:hover {
+    background: rgba(16, 32, 28, 0.05);
+}
+
+.page-ana .nav-links a[aria-current="page"] {
+    background: var(--verde-suave);
+    color: var(--verde-texto);
+}
+
+.page-ana .btn-light {
+    background: var(--noche);
+    color: #fff;
+}
+
+.page-ana .btn-light:hover {
+    background: var(--noche-2);
+    box-shadow: 0 0 0 5px rgba(15, 42, 37, 0.1);
+}
+
+.page-ana .menu-toggle {
+    background: rgba(16, 32, 28, 0.06);
+}
+
+.page-ana .mobile-menu {
+    background: rgba(243, 241, 236, 0.94);
+}
+
+.page-ana .mobile-menu a span {
+    color: var(--verde);
+}
+
+.page-ana .site-footer {
+    background: transparent;
+}
+
+.page-ana .footer-word {
+    color: rgba(16, 32, 28, 0.06);
+}
+
+/* ---------- 3. Portada: el rótulo ANA dentro del panel "noche" ---------- */
+.page-ana .orb-hero {
+    align-items: stretch;
+    padding: 84px clamp(10px, 1.4vw, 18px) 0;
+}
+
+.orb-hero-panel {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100svh - 102px);
+    padding: clamp(96px, 10vw, 120px) var(--pad) clamp(64px, 7vw, 88px);
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(47, 156, 125, 0.32), transparent 72%),
+        linear-gradient(160deg, #173a33 0%, #0f2a25 52%, #0b211d 100%);
+    color: var(--noche-texto);
+    box-shadow: var(--sombra-alta);
+}
+
+.orb-hero-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(42rem 26rem at 88% 112%, rgba(243, 154, 100, 0.26), transparent 70%),
+        radial-gradient(46rem 28rem at 6% 108%, rgba(134, 220, 188, 0.16), transparent 68%);
+    pointer-events: none;
+}
+
+.orb-hero-top {
+    position: absolute;
+    top: clamp(18px, 2.2vw, 26px);
+    left: clamp(20px, 2.6vw, 34px);
+    right: clamp(20px, 2.6vw, 34px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.orb-crumb {
+    font-size: 0.8125rem;
+    color: var(--noche-suave);
+}
+
+.orb-crumb span {
+    margin-inline: 6px;
+    opacity: 0.6;
+}
+
+.orb-pila {
+    display: flex;
+}
+
+.orb-pila li {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-left: -8px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.5px var(--noche);
+}
+
+.orb-pila svg {
+    width: 20px;
+    height: 20px;
+}
+
+.pila-logo { background: var(--menta); color: var(--noche); }
+.pila-chat { background: #f1ebe0; color: var(--noche); }
+.pila-cal { background: var(--naranja); color: var(--naranja-texto); }
+.pila-ig { background: linear-gradient(45deg, #f9a03f, #e1306c 55%, #833ab4); color: #fff; }
+
+.page-ana .ana-word {
+    position: relative;
+    margin: 0;
+    font-size: clamp(7rem, 25vw, 21rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    text-indent: -0.055em;
+    background:
+        radial-gradient(30vw circle at var(--tx, 50%) var(--ty, 0%), #ffffff 0%, rgba(134, 220, 188, 0.95) 28%, rgba(134, 220, 188, 0) 70%),
+        linear-gradient(180deg, rgba(232, 243, 239, 0.36), rgba(232, 243, 239, 0.06));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.orb-hero-copy {
+    position: relative;
+    max-width: 44rem;
+    text-align: center;
+}
+
+.orb-tagline {
+    margin-top: clamp(14px, 2vw, 22px);
+    font-size: clamp(1.55rem, 3.3vw, 2.7rem);
+    font-weight: 560;
+    line-height: 1.1;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+}
+
+.orb-tagline em,
+.orb-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.orb-tagline em {
+    color: var(--durazno);
+}
+
+.orb-teaser {
+    margin: 16px auto 0;
+    max-width: 36em;
+    font-size: clamp(1rem, 1.35vw, 1.13rem);
+    color: var(--noche-suave);
+    text-wrap: pretty;
+}
+
+.orb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.orb-estado {
+    position: absolute;
+    right: clamp(20px, 2.6vw, 34px);
+    bottom: clamp(18px, 2.2vw, 26px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(232, 243, 239, 0.18);
+    font-size: 0.8125rem;
+    color: var(--noche-suave);
+}
+
+.orb-estado span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--menta);
+    box-shadow: 0 0 0 0 rgba(134, 220, 188, 0.6);
+    animation: orb-latido 2.4s ease-out infinite;
+}
+
+@keyframes orb-latido {
+    70% { box-shadow: 0 0 0 9px rgba(134, 220, 188, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(134, 220, 188, 0); }
+}
+
+/* ---------- 4. Piezas comunes ---------- */
+.orb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 580;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.4s var(--curva), transform 0.4s var(--curva), opacity 0.3s;
+}
+
+.orb-btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.orb-btn-durazno {
+    background: var(--naranja);
+    color: var(--naranja-texto);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 30px -12px rgba(243, 154, 100, 0.75);
+}
+
+.orb-btn-durazno:hover {
+    background: #f6ab7c;
+    transform: translateY(-1px);
+}
+
+.orb-btn-vidrio {
+    background: rgba(232, 243, 239, 0.08);
+    color: var(--noche-texto);
+    box-shadow: inset 0 0 0 1px rgba(232, 243, 239, 0.22);
+}
+
+.orb-btn-vidrio:hover {
+    background: rgba(232, 243, 239, 0.15);
+}
+
+.orb-btn-noche {
+    background: var(--noche);
+    color: #fff;
+    box-shadow: 0 12px 26px -12px rgba(15, 42, 37, 0.8);
+}
+
+.orb-btn-noche:hover {
+    background: var(--noche-2);
+}
+
+.orb-btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.orb-block {
+    padding: clamp(56px, 8vw, 112px) 0;
+}
+
+.orb-block-tight {
+    padding-top: clamp(24px, 3.4vw, 44px);
+}
+
+.orb-head {
+    margin-bottom: clamp(32px, 4.4vw, 56px);
+}
+
+.orb-card {
+    border-radius: 22px;
+    background: var(--superficie);
+    box-shadow: 0 0 0 1px var(--borde), var(--sombra);
+}
+
+.orb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px 5px 5px;
+    border-radius: 999px;
+    background: var(--superficie);
+    box-shadow: 0 0 0 1px var(--borde);
+    font-size: 0.8125rem;
+    font-weight: 560;
+    color: var(--verde-texto);
+}
+
+.orb-chip svg {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--verde-suave);
+    color: var(--verde);
+}
+
+.orb-title {
+    margin-top: 20px;
+    font-size: clamp(2.15rem, 4.6vw, 3.9rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.orb-title em {
+    color: var(--verde);
+}
+
+.orb-lead {
+    max-width: 34em;
+    margin-top: 18px;
+    font-size: clamp(1.02rem, 1.35vw, 1.17rem);
+    color: var(--texto-suave);
+    text-wrap: pretty;
+}
+
+/* Iconos en círculo con aro, como "Lo que sabe ANA" */
+.orb-icono {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
+
+.orb-icono svg {
+    width: 24px;
+    height: 24px;
+}
+
+.orb-icono.menta { background: #9fe3c8; color: var(--noche); box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px var(--verde-medio); }
+.orb-icono.crema { background: #efe6da; color: var(--texto); box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px #e7ddd0; }
+.orb-icono.durazno { background: var(--naranja); color: var(--naranja-texto); box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px var(--durazno); }
+
+.orb-icono-sm {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--verde-suave);
+    color: var(--verde);
+}
+
+.orb-icono-sm svg {
+    width: 18px;
+    height: 18px;
+}
+
+.orb-redondo {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--borde);
+    color: var(--texto-suave);
+}
+
+.orb-redondo svg {
+    width: 15px;
+    height: 15px;
+}
+
+.orb-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.orb-card-head b {
+    font-size: 1.02rem;
+    font-weight: 600;
+}
+
+.orb-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.orb-pills li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--superficie-2);
+    box-shadow: inset 0 0 0 1px var(--borde);
+    font-size: 0.8125rem;
+    font-weight: 520;
+    color: var(--texto);
+}
+
+/* Qué es ANA: tres tarjetas */
+.orb-sabe {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.orb-stat {
+    padding: 26px;
+}
+
+.orb-stat h2 {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.orb-stat p {
+    margin-top: 8px;
+    color: var(--texto-suave);
+}
+
+/* ---------- 5. Organización y kiosko ---------- */
+.orb-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 88px);
+}
+
+.orb-feature-flip .orb-feature-visual {
+    order: -1;
+}
+
+.orb-feature-visual {
+    position: relative;
+}
+
+.orb-ticks {
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.orb-ticks li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 0 0 1px var(--borde);
+    font-weight: 500;
+}
+
+.orb-ticks svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #fff;
+}
+
+/* Calendario */
+.orb-leyenda {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    font-weight: 560;
+    color: var(--texto-suave);
+}
+
+.orb-leyenda i,
+.orb-proximos li i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 3px;
+}
+
+.orb-leyenda .punto-tu {
+    margin-left: 6px;
+}
+
+.punto-ana { background: var(--verde); }
+.punto-tu { background: var(--azul); }
+
+.orb-mes {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    font-size: 0.875rem;
+    font-weight: 560;
+}
+
+.orb-cal-semana,
+.orb-cal-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    padding-inline: 16px;
+}
+
+.orb-cal-semana {
+    padding-block: 14px 6px;
+    font-size: 0.6875rem;
+    font-weight: 560;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--texto-tenue);
+}
+
+.orb-cal-dias {
+    padding-bottom: 18px;
+}
+
+.orb-cal-dias i {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    aspect-ratio: 1.3;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: var(--superficie-2);
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 520;
+}
+
+.orb-cal-dias i.fuera {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--borde);
+    color: var(--texto-tenue);
+}
+
+.orb-cal-dias i.hoy {
+    background: var(--noche);
+    box-shadow: 0 0 0 2px var(--superficie), 0 0 0 3.5px var(--noche);
+}
+
+.orb-cal-dias i.hoy b {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin: -2px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--menta);
+    color: var(--noche);
+    font-weight: 600;
+}
+
+.orb-cal-dias i.ev-ana::after,
+.orb-cal-dias i.ev-tu::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+}
+
+.orb-cal-dias i.ev-tu::after {
+    background: var(--azul);
+}
+
+/* Tarjeta flotante que monta su esquina sobre el calendario */
+.orb-proximos {
+    position: relative;
+    width: min(320px, 80%);
+    margin: -52px -26px 0 auto;
+    box-shadow: 0 0 0 1px var(--borde), var(--sombra-alta);
+}
+
+.orb-proximos li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    font-size: 0.875rem;
+}
+
+.orb-proximos li + li {
+    border-top: 1px solid var(--borde);
+}
+
+.orb-proximos li span {
+    flex: 1;
+}
+
+.orb-proximos small {
+    font-size: 0.75rem;
+    color: var(--texto-tenue);
+}
+
+/* Chat con ANA */
+.orb-chat {
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.orb-head-acciones {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.orb-chat-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+
+.orb-chat-saludo {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.orb-chat-logo {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 8px;
+    color: var(--logo);
+}
+
+.orb-chat-saludo b {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.orb-chat-saludo span {
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+}
+
+.page-ana .orb-chat .msg {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.9375rem;
+    color: var(--texto);
+}
+
+.page-ana .orb-chat .msg-user {
+    border-bottom-right-radius: 5px;
+    background: var(--noche);
+    color: var(--noche-texto);
+}
+
+.page-ana .orb-chat .msg-ana {
+    border-bottom-left-radius: 5px;
+    background: var(--superficie-2);
+    box-shadow: inset 0 0 0 1px var(--borde);
+}
+
+.orb-chat-barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--borde);
+}
+
+.orb-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 18px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--superficie-2);
+    box-shadow: inset 0 0 0 1px var(--borde);
+    font-size: 0.9rem;
+    color: var(--texto-tenue);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.orb-chat-mic,
+.orb-chat-enviar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+}
+
+.orb-chat-mic {
+    background: var(--menta-claro);
+    color: var(--verde-oscuro);
+}
+
+.orb-chat-enviar {
+    background: var(--noche);
+    color: #fff;
+}
+
+.orb-chat-mic svg { width: 19px; height: 19px; }
+.orb-chat-enviar svg { width: 16px; height: 16px; }
+
+/* ---------- 6. Cómo funciona: panel "noche" con tres capas ---------- */
+.orb-noche {
+    position: relative;
+    padding: clamp(30px, 5vw, 64px);
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        radial-gradient(40rem 24rem at 100% 120%, rgba(243, 154, 100, 0.2), transparent 70%),
+        radial-gradient(ellipse 70% 60% at 0% 0%, rgba(47, 156, 125, 0.3), transparent 70%),
+        linear-gradient(160deg, #173a33 0%, #0f2a25 55%, #0b211d 100%);
+    color: var(--noche-texto);
+    box-shadow: var(--sombra-alta);
+}
+
+.orb-noche .orb-title em {
+    color: var(--durazno);
+}
+
+.orb-noche .orb-lead {
+    color: var(--noche-suave);
+}
+
+.orb-capas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(32px, 4vw, 48px);
+}
+
+.orb-capa {
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(232, 243, 239, 0.05);
+    box-shadow: inset 0 0 0 1px rgba(232, 243, 239, 0.1);
+}
+
+.orb-capa-logo {
+    width: 64px;
+    height: 64px;
+    color: rgba(232, 243, 239, 0.16);
+}
+
+/* Cada capa enciende más anillos del isotipo */
+.orb-capa-logo path {
+    transition: color 0.6s;
+}
+
+.nivel-1 .o1,
+.nivel-2 .o1, .nivel-2 .o2, .nivel-2 .o3,
+.nivel-3 path {
+    color: var(--menta);
+}
+
+.orb-capa-num {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(134, 220, 188, 0.14);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--menta);
+}
+
+.orb-capa h3 {
+    margin-top: 12px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.orb-capa p {
+    margin-top: 8px;
+    color: var(--noche-suave);
+}
+
+/* ---------- 7. Capacidades ---------- */
+.orb-bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.orb-cap {
+    padding: 26px;
+}
+
+.orb-cap-tag {
+    margin-top: 22px;
+    font-size: 0.8125rem;
+    font-weight: 560;
+    color: var(--verde-texto);
+}
+
+.orb-cap h3 {
+    margin-top: 6px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.orb-cap > p:not(.orb-cap-tag) {
+    margin-top: 10px;
+    color: var(--texto-suave);
+}
+
+/* ---------- 8. Equipo ---------- */
+.orb-subtitulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: clamp(36px, 5vw, 64px) 0 18px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.orb-subtitulo::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line-strong);
+}
+
+.orb-head + .orb-subtitulo {
+    margin-top: 0;
+}
+
+.orb-fundadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.orb-fundador {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    padding: 10px;
+}
+
+.orb-retrato {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+}
+
+/* En la tarjeta de fundador la foto ocupa todo el alto de la tarjeta */
+.orb-fundador .orb-retrato {
+    aspect-ratio: auto;
+    min-height: 360px;
+}
+
+.orb-retrato::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 50% at 50% 38%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+
+.orb-retrato.menta { background: linear-gradient(170deg, #d6f4e8 0%, #9fdcc4 100%); }
+.orb-retrato.durazno { background: linear-gradient(170deg, #fdeadc 0%, #f4b58f 100%); }
+.orb-retrato.crema { background: linear-gradient(170deg, #f8f2e8 0%, #e3d4be 100%); }
+
+.orb-retrato img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    transform-origin: 50% 100%;
+    transition: transform 0.8s var(--curva);
+}
+
+.orb-card:hover .orb-retrato img {
+    transform: scale(1.035);
+}
+
+.orb-persona {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(16px, 2.2vw, 26px);
+}
+
+.orb-rol {
+    font-size: 0.8125rem;
+    font-weight: 560;
+    color: var(--verde-texto);
+}
+
+.orb-nombre {
+    margin-top: 6px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.orb-bio {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+    text-wrap: pretty;
+}
+
+.orb-redes {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.orb-redes a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--borde);
+    color: var(--texto);
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.orb-redes a:hover {
+    background: var(--noche);
+    box-shadow: none;
+    color: #fff;
+}
+
+.orb-redes svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Línea de tiempo */
+.orb-linea {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.orb-hito {
+    position: relative;
+    padding: 22px 22px 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 1px var(--borde);
+}
+
+.orb-hito::after {
+    content: "";
+    position: absolute;
+    top: 26px;
+    right: 22px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--menta);
+    box-shadow: 0 0 0 4px var(--verde-suave);
+}
+
+.orb-anio {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-style: italic;
+    line-height: 1;
+    color: var(--verde);
+}
+
+.orb-hito-tag {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-tenue);
+}
+
+.orb-hito h4 {
+    margin-top: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.orb-hito p:last-child {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+.orb-hito-hoy {
+    background: var(--noche);
+    box-shadow: var(--sombra-alta);
+    color: var(--noche-texto);
+}
+
+.orb-hito-hoy .orb-anio {
+    color: var(--durazno);
+}
+
+.orb-hito-hoy .orb-hito-tag,
+.orb-hito-hoy p:last-child {
+    color: var(--noche-suave);
+}
+
+.orb-hito-hoy::after {
+    background: var(--naranja);
+    box-shadow: 0 0 0 4px rgba(243, 154, 100, 0.25);
+}
+
+/* Equipo */
+.orb-equipo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.orb-miembro {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.orb-miembro .orb-retrato {
+    aspect-ratio: 4 / 4.6;
+}
+
+.orb-miembro .orb-persona {
+    flex: 1;
+    padding: 16px 8px 8px;
+}
+
+.orb-miembro .orb-nombre {
+    font-size: 1.35rem;
+}
+
+.orb-miembro .orb-bio {
+    font-size: 0.9rem;
+}
+
+.orb-miembro .orb-pills li {
+    font-size: 0.75rem;
+}
+
+/* ---------- 9. Contacto ---------- */
+.orb-contacto-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(36px, 6vw, 88px);
+}
+
+.orb-directo {
+    margin-top: clamp(28px, 3.6vw, 44px);
+}
+
+.orb-directo li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-strong);
+}
+
+.orb-directo li:last-child {
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.orb-directo span {
+    font-size: 0.8125rem;
+    color: var(--texto-tenue);
+}
+
+.orb-directo a,
+.orb-directo b {
+    font-weight: 520;
+    overflow-wrap: anywhere;
+}
+
+.orb-directo a:hover {
+    color: var(--verde);
+}
+
+.orb-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: clamp(22px, 3vw, 34px);
+    border-radius: 26px;
+    box-shadow: 0 0 0 1px var(--borde), 0 30px 80px -40px rgba(16, 32, 28, 0.45);
+}
+
+.orb-form-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+}
+
+.orb-form-marca svg {
+    width: 44px;
+    height: 44px;
+    color: var(--logo);
+}
+
+.orb-form-marca b {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.orb-form-marca small {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+}
+
+.page-ana .field label {
+    color: var(--texto-suave);
+}
+
+.page-ana .field input,
+.page-ana .field select,
+.page-ana .field textarea {
+    background: var(--superficie-2);
+    box-shadow: inset 0 0 0 1px var(--borde);
+}
+
+.page-ana .field input:hover,
+.page-ana .field select:hover,
+.page-ana .field textarea:hover {
+    box-shadow: inset 0 0 0 1px rgba(16, 32, 28, 0.22);
+}
+
+.page-ana .field input:focus-visible,
+.page-ana .field select:focus-visible,
+.page-ana .field textarea:focus-visible {
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--verde), 0 0 0 4px rgba(31, 122, 100, 0.14);
+}
+
+.page-ana .field select option {
+    background: #fff;
+    color: var(--texto);
+}
+
+/* ---------- 10. Pantallas ---------- */
+@media (max-width: 1100px) {
+    .orb-equipo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .orb-fundadores {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1000px) {
+    .orb-feature,
+    .orb-contacto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .orb-feature-flip .orb-feature-visual {
+        order: 0;
+    }
+
+    .orb-sabe,
+    .orb-bento,
+    .orb-capas {
+        grid-template-columns: 1fr;
+    }
+
+    .orb-linea {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .orb-proximos {
+        width: auto;
+        margin: 14px 0 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-ana .orb-hero {
+        padding-top: 80px;
+    }
+
+    .orb-hero-panel {
+        border-radius: 22px;
+    }
+
+    .orb-hero-top {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .orb-estado {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .orb-actions .orb-btn {
+        flex: 1 1 auto;
+    }
+
+    .orb-fundador {
+        grid-template-columns: 1fr;
+    }
+
+    .orb-fundador .orb-retrato {
+        aspect-ratio: 1 / 1.1;
+        min-height: 0;
+    }
+
+    /* Recorte más cuadrado: se sacrifica la cintura, nunca la cabeza */
+    .orb-retrato img {
+        object-position: 50% 0%;
+    }
+
+    .orb-equipo,
+    .orb-linea,
+    .orb-form {
+        grid-template-columns: 1fr;
+    }
+
+    .orb-leyenda {
+        display: none;
+    }
+
+    .orb-cal-semana,
+    .orb-cal-dias {
+        gap: 4px;
+        padding-inline: 10px;
+    }
+
+    .orb-cal-dias i {
+        aspect-ratio: 1;
+        padding: 4px 5px;
+        font-size: 0.75rem;
+    }
+
+    .orb-cal-dias i.hoy b {
+        width: 18px;
+        height: 18px;
+        margin: -1px 0 0 -2px;
+    }
+
+    .orb-cal-dias i.ev-ana::after,
+    .orb-cal-dias i.ev-tu::after {
+        right: 4px;
+        bottom: 4px;
+        width: 6px;
+        height: 6px;
+    }
+
+    .orb-noche {
+        border-radius: 22px;
+    }
+}
+
+/* ---------- 11. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .orb-estado span {
+        animation: none;
+    }
+
+    .orb-btn,
+    .orb-retrato img {
+        transition: none;
+    }
+
+    .orb-card:hover .orb-retrato img {
+        transform: none;
+    }
+}

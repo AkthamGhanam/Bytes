@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>ANA AI: el ADN de tu empresa en una sola IA | Bytes Technology</title>
     <meta name="description" content="ANA es la inteligencia artificial de Bytes Technology: se conecta con el ADN de tu empresa, organiza tu operación con recordatorios y calendario, y atiende a tus clientes desde un kiosko con una IA propia de tu negocio.">
-    <meta name="theme-color" content="#050706">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#f3f1ec">
+    <meta name="color-scheme" content="light">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
@@ -15,12 +15,13 @@
     <meta property="og:description" content="ANA es la inteligencia artificial de Bytes Technology: se conecta con el ADN de tu empresa, organiza tu operación con recordatorios y calendario, y atiende a tus clientes desde un kiosko con una IA propia de tu negocio.">
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/ana.css">
     <script src="assets/js/boot.js"></script>
 </head>
-<body>
-    <!-- Sprite del logo: el isotipo y el texto se dibujan una vez y se reutilizan -->
+<body class="page-ana">
+    <!-- Sprite: logo, flechas e iconos. Se dibujan una vez y se reutilizan -->
     <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
         <symbol id="iso" viewBox="0 0 860 860">
             <g fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round">
@@ -39,11 +40,54 @@
         <symbol id="check" viewBox="0 0 16 16">
             <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+            <path d="M7 9h10M7 13h6M5 19l1.4-3.3A8 8 0 1 1 12 20H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></g>
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24">
+            <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
+        </symbol>
+        <symbol id="i-building" viewBox="0 0 24 24">
+            <path d="M4 20.5h16M6 20.5V5.5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 15 5.5v15M15 10h3a1.5 1.5 0 0 1 1.5 1.5v9M9 8h3M9 12h3M9 16h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-box" viewBox="0 0 24 24">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 5.5"/></g>
+        </symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></g>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24">
+            <path d="M4 9.5h3l4.5-4v13L7 14.5H4zM16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-chev-l" viewBox="0 0 24 24">
+            <path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-chev-r" viewBox="0 0 24 24">
+            <path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></g>
+        </symbol>
+        <symbol id="i-gh" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .8 1.5 2.3 1.1 2.8.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.6 0 3.7-2.2 4.5-4.4 4.7.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/>
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7l8 6 8-6" stroke-linecap="round"/></g>
+        </symbol>
     </svg>
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
 
     <header class="site-header" id="site-header">
         <div class="nav-bar">
@@ -58,6 +102,7 @@
                 <a href="ana.html" aria-current="page">ANA</a>
                 <a href="index.html#proceso">Proceso</a>
                 <a href="index.html#trayectoria">Trayectoria</a>
+                <a href="#equipo">Equipo</a>
             </nav>
 
             <div class="nav-actions">
@@ -77,114 +122,113 @@
             <a href="ana.html" aria-current="page"><span>03</span>ANA</a>
             <a href="index.html#proceso"><span>04</span>Proceso</a>
             <a href="index.html#trayectoria"><span>05</span>Trayectoria</a>
-            <a href="#contacto"><span>06</span>Contacto</a>
+            <a href="#equipo"><span>06</span>Equipo</a>
+            <a href="#contacto"><span>07</span>Contacto</a>
         </nav>
         <p class="mobile-menu-foot">Bytes Technology · Colombia — Venezuela</p>
     </div>
 
     <main id="contenido">
 
-        <!-- ======================= CABECERA DE PÁGINA ======================= -->
-        <section class="ana ana-hero" aria-labelledby="page-title">
-            <div class="ana-glow" aria-hidden="true"></div>
-            <div class="container">
-                <p class="eyebrow center hero-fade d0">Neural Model v3.0</p>
+        <!-- ======================= PORTADA: el rótulo ANA ======================= -->
+        <section class="ana-hero orb-hero" aria-labelledby="page-title">
+            <div class="orb-hero-panel">
+                <div class="orb-hero-glow" aria-hidden="true"></div>
+
+                <div class="orb-hero-top hero-fade d0">
+                    <p class="orb-crumb">Asistente de tu empresa <span aria-hidden="true">•</span> Bytes Technology</p>
+                    <ul class="orb-pila" role="list" aria-label="Lo que conecta ANA">
+                        <li class="pila-logo" title="ANA"><svg aria-hidden="true"><use href="#iso"/></svg><span class="visually-hidden">ANA</span></li>
+                        <li class="pila-chat" title="Chat"><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="visually-hidden">Chat</span></li>
+                        <li class="pila-cal" title="Calendario"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="visually-hidden">Calendario</span></li>
+                        <li class="pila-ig" title="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="visually-hidden">Instagram</span></li>
+                    </ul>
+                </div>
+
                 <h1 class="ana-word" id="page-title" aria-label="ANA AI" data-cursor-text data-scale-out>ANA</h1>
-                <p class="ana-tagline hero-fade d2">El ADN de tu empresa en una sola IA.</p>
-                <p class="ana-teaser hero-fade d3">
-                    ANA se conecta con el ADN de tu empresa: organiza tu operación
-                    y atiende a tus clientes con lo que sabe de tu negocio.
-                </p>
-                <p class="ana-actions hero-fade d4">
-                    <a class="btn btn-accent" href="#contacto">Solicitar demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-                    <a class="btn btn-ghost" href="#organizacion">Qué incluye</a>
-                </p>
+
+                <div class="orb-hero-copy">
+                    <p class="orb-tagline hero-fade d2">El ADN de tu empresa en <em>una sola</em> IA.</p>
+                    <p class="orb-teaser hero-fade d3">
+                        ANA atiende a tus clientes, agenda lo importante y te avisa a tiempo.
+                        Se conecta con el ADN de tu empresa y trabaja con lo que sabe de tu negocio.
+                    </p>
+                    <p class="orb-actions hero-fade d4">
+                        <a class="orb-btn orb-btn-durazno" href="#contacto"><svg aria-hidden="true"><use href="#i-chat"/></svg>Solicitar demo</a>
+                        <a class="orb-btn orb-btn-vidrio" href="#organizacion">Qué incluye <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                    </p>
+                </div>
+
+                <p class="orb-estado hero-fade d5"><span aria-hidden="true"></span>Neural Model v3.0</p>
             </div>
         </section>
 
         <!-- ======================= QUÉ ES ======================= -->
-        <section class="block block-tight" aria-label="Qué es ANA">
-            <div class="container">
-                <ul class="facts facts-text" role="list">
-                    <li class="reveal">
-                        <span class="mono">¿Qué es?</span>
-                        <p>Una IA que se conecta con el ADN de tu empresa, diseñada para aprender y evolucionar con ella.</p>
-                    </li>
-                    <li class="reveal i1">
-                        <span class="mono">Qué incluye</span>
-                        <p>Un sistema de organización empresarial y un kiosko que atiende a tus clientes.</p>
-                    </li>
-                    <li class="reveal i2">
-                        <span class="mono">¿Para quién?</span>
-                        <p>Empresas en expansión que buscan eficiencia y una ventaja competitiva tecnológica.</p>
-                    </li>
-                </ul>
+        <section class="orb-block orb-block-tight" aria-label="Qué es ANA">
+            <div class="container orb-sabe">
+                <article class="orb-card orb-stat reveal">
+                    <span class="orb-icono menta"><svg aria-hidden="true"><use href="#i-building"/></svg></span>
+                    <h2>¿Qué es?</h2>
+                    <p>Una IA que se conecta con el ADN de tu empresa, diseñada para aprender y evolucionar con ella.</p>
+                </article>
+                <article class="orb-card orb-stat reveal i1">
+                    <span class="orb-icono crema"><svg aria-hidden="true"><use href="#i-box"/></svg></span>
+                    <h2>Qué incluye</h2>
+                    <p>Un sistema de organización empresarial y un kiosko que atiende a tus clientes.</p>
+                </article>
+                <article class="orb-card orb-stat reveal i2">
+                    <span class="orb-icono durazno"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+                    <h2>¿Para quién?</h2>
+                    <p>Empresas en expansión que buscan eficiencia y una ventaja competitiva tecnológica.</p>
+                </article>
             </div>
         </section>
 
         <!-- ======================= ORGANIZACIÓN EMPRESARIAL ======================= -->
-        <section class="block block-line" id="organizacion" aria-labelledby="org-title">
-            <div class="container feature">
-                <div class="feature-copy">
-                    <p class="eyebrow reveal">Organización empresarial</p>
-                    <h2 class="section-title reveal" id="org-title">Tu empresa,<br><span class="soft">siempre al día.</span></h2>
-                    <p class="section-lead reveal">
+        <section class="orb-block" id="organizacion" aria-labelledby="org-title">
+            <div class="container orb-feature">
+                <div class="orb-feature-copy">
+                    <p class="orb-chip reveal"><svg aria-hidden="true"><use href="#i-cal"/></svg>Organización empresarial</p>
+                    <h2 class="orb-title reveal" id="org-title">Tu empresa, siempre <em>al día</em>.</h2>
+                    <p class="orb-lead reveal">
                         Ingresas todo lo que tu empresa tiene y necesita, y ANA lo organiza.
                         Te recuerda cuándo pagar, cuándo declarar y a quién pagarle,
                         todo en un solo calendario conectado con tus canales.
                     </p>
-                    <ul class="ticks reveal" role="list">
-                        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Recordatorios de pagos y declaraciones</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Un calendario único para toda la operación</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Conexión con tus canales, como Instagram</li>
+                    <ul class="orb-ticks reveal" role="list">
+                        <li><svg aria-hidden="true"><use href="#check"/></svg>Recordatorios de pagos y declaraciones</li>
+                        <li><svg aria-hidden="true"><use href="#check"/></svg>Un calendario único para toda la operación</li>
+                        <li><svg aria-hidden="true"><use href="#check"/></svg>Conexión con tus canales, como Instagram</li>
                     </ul>
                 </div>
 
-                <div class="feature-visual reveal" data-spotlight-group aria-hidden="true">
-                    <div class="mock" data-spotlight>
-                        <div class="mock-head">
-                            <span>Calendario</span>
-                            <span class="mono">Este mes</span>
+                <div class="orb-feature-visual reveal" aria-hidden="true">
+                    <div class="orb-card orb-cal">
+                        <div class="orb-card-head">
+                            <span class="orb-icono-sm"><svg><use href="#i-cal"/></svg></span>
+                            <b>Calendario</b>
+                            <span class="orb-leyenda"><i class="punto-ana"></i>ANA <i class="punto-tu"></i>Tú</span>
+                            <span class="orb-mes"><span class="orb-redondo"><svg><use href="#i-chev-l"/></svg></span>Este mes<span class="orb-redondo"><svg><use href="#i-chev-r"/></svg></span></span>
                         </div>
-                        <div class="cal">
-                            <div class="cal-week mono"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-                            <div class="cal-days mono">
-                                <i>1</i>
-                                <i>2</i>
-                                <i>3</i>
-                                <i>4</i>
-                                <i>5</i>
-                                <i>6</i>
-                                <i>7</i>
-                                <i>8</i>
-                                <i>9</i>
-                                <i>10</i>
-                                <i>11</i>
-                                <i>12</i>
-                                <i>13</i>
-                                <i>14</i>
-                                <i class="due">15</i>
-                                <i>16</i>
-                                <i>17</i>
-                                <i>18</i>
-                                <i>19</i>
-                                <i class="due">20</i>
-                                <i>21</i>
-                                <i class="due">22</i>
-                                <i>23</i>
-                                <i>24</i>
-                                <i>25</i>
-                                <i>26</i>
-                                <i>27</i>
-                                <i>28</i>
-                                <i>29</i>
-                                <i>30</i>
-                            </div>
+                        <div class="orb-cal-semana"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                        <div class="orb-cal-dias">
+                            <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i>
+                            <i>8</i><i>9</i><i class="hoy"><b>10</b></i><i>11</i><i>12</i><i>13</i><i>14</i>
+                            <i class="ev-ana">15</i><i>16</i><i>17</i><i>18</i><i>19</i><i class="ev-tu">20</i><i>21</i>
+                            <i class="ev-ana">22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i>
+                            <i>29</i><i>30</i><i class="fuera">1</i><i class="fuera">2</i><i class="fuera">3</i><i class="fuera">4</i><i class="fuera">5</i>
                         </div>
-                        <ul class="reminders" role="list">
-                            <li><span class="mono">Día 15</span>Declaración de impuestos</li>
-                            <li><span class="mono">Día 20</span>Pago a proveedor</li>
-                            <li><span class="mono">Día 22</span>Publicación en Instagram</li>
+                    </div>
+
+                    <div class="orb-card orb-proximos">
+                        <div class="orb-card-head">
+                            <span class="orb-icono-sm"><svg><use href="#i-clock"/></svg></span>
+                            <b>Próximos eventos</b>
+                        </div>
+                        <ul role="list">
+                            <li><i class="punto-ana"></i><span>Declaración de impuestos</span><small>Día 15</small></li>
+                            <li><i class="punto-tu"></i><span>Pago a proveedor</span><small>Día 20</small></li>
+                            <li><i class="punto-ana"></i><span>Publicación en Instagram</span><small>Día 22</small></li>
                         </ul>
                     </div>
                 </div>
@@ -192,83 +236,106 @@
         </section>
 
         <!-- ======================= KIOSKO ======================= -->
-        <section class="block block-line" id="kiosko" aria-labelledby="kiosk-title">
-            <div class="container feature feature-flip">
-                <div class="feature-copy">
-                    <p class="eyebrow reveal">Kiosko inteligente</p>
-                    <h2 class="section-title reveal" id="kiosk-title">Tu negocio atiende<br><span class="soft">con su propia IA.</span></h2>
-                    <p class="section-lead reveal">
+        <section class="orb-block" id="kiosko" aria-labelledby="kiosk-title">
+            <div class="container orb-feature orb-feature-flip">
+                <div class="orb-feature-copy">
+                    <p class="orb-chip reveal"><svg aria-hidden="true"><use href="#i-chat"/></svg>Kiosko inteligente</p>
+                    <h2 class="orb-title reveal" id="kiosk-title">Tu negocio atiende con <em>su propia</em> IA.</h2>
+                    <p class="orb-lead reveal">
                         Un sistema tipo kiosko personalizado: una IA propia de tu negocio que conversa
                         con tus clientes y los atiende según tu inventario y los datos conectados
                         a nuestro sistema.
                     </p>
-                    <ul class="ticks reveal" role="list">
-                        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>IA personalizada para tu negocio</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Responde según tu inventario</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Conectada al sistema de Bytes</li>
+                    <ul class="orb-ticks reveal" role="list">
+                        <li><svg aria-hidden="true"><use href="#check"/></svg>IA personalizada para tu negocio</li>
+                        <li><svg aria-hidden="true"><use href="#check"/></svg>Responde según tu inventario</li>
+                        <li><svg aria-hidden="true"><use href="#check"/></svg>Conectada al sistema de Bytes</li>
                     </ul>
                 </div>
 
-                <div class="feature-visual reveal" data-spotlight-group>
-                    <div class="mock" data-spotlight data-chat>
-                        <div class="mock-head">
-                            <span class="mock-brand"><svg class="chat-iso" aria-hidden="true"><use href="#iso"/></svg>Kiosko de tu negocio</span>
-                            <span class="mono">Demostración</span>
+                <div class="orb-feature-visual reveal">
+                    <div class="orb-card orb-chat" data-chat>
+                        <div class="orb-card-head">
+                            <span class="orb-icono-sm"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+                            <b>Chat con ANA</b>
+                            <span class="orb-head-acciones" aria-hidden="true">
+                                <span class="orb-redondo"><svg><use href="#i-mute"/></svg></span>
+                                <span class="orb-redondo"><svg><use href="#i-plus"/></svg></span>
+                            </span>
                         </div>
                         <p class="visually-hidden">
                             Ejemplo de conversación en el kiosko. Cliente: Hola, ¿tienen café en grano?
                             ANA: ¡Hola! Sí, nos quedan 6 bolsas de 500 gramos. ¿Te preparo una para llevar?
                             Cliente: Sí, una por favor. ANA: Listo. Tu pedido ya quedó registrado.
                         </p>
-                        <div class="chat-body" aria-hidden="true">
+                        <div class="orb-chat-cuerpo" aria-hidden="true">
+                            <div class="orb-chat-saludo">
+                                <svg class="orb-chat-logo"><use href="#iso"/></svg>
+                                <b>Hola, soy ANA</b>
+                                <span>El kiosko de tu negocio</span>
+                            </div>
                             <p class="msg msg-user" data-msg>Hola, ¿tienen café en grano?</p>
                             <p class="msg msg-ana" data-msg data-type>¡Hola! Sí, nos quedan 6 bolsas de 500 g. ¿Te preparo una para llevar?</p>
                             <p class="msg msg-user" data-msg>Sí, una por favor.</p>
                             <p class="msg msg-ana" data-msg data-type>Listo. Tu pedido ya quedó registrado.</p>
                         </div>
-                        <p class="mock-foot mono" aria-hidden="true">Inventario conectado</p>
+                        <div class="orb-chat-barra" aria-hidden="true">
+                            <span class="orb-chat-input">Escribe un mensaje para ANA…</span>
+                            <span class="orb-chat-mic"><svg><use href="#i-mic"/></svg></span>
+                            <span class="orb-chat-enviar"><svg><use href="#arrow"/></svg></span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ======================= CÓMO FUNCIONA ======================= -->
-        <section class="block block-line" id="como-funciona" aria-labelledby="how-title">
+        <section class="orb-block" id="como-funciona" aria-labelledby="how-title">
             <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow reveal">Arquitectura</p>
-                    <h2 class="section-title reveal" id="how-title">Cómo funciona<br><span class="soft">por dentro.</span></h2>
-                    <p class="section-lead reveal">ANA opera en tres capas simultáneas.</p>
-                </header>
+                <div class="orb-noche">
+                    <header class="orb-noche-head">
+                        <p class="orb-crumb reveal">Arquitectura</p>
+                        <h2 class="orb-title reveal" id="how-title">Cómo funciona <em>por dentro</em>.</h2>
+                        <p class="orb-lead reveal">ANA opera en tres capas simultáneas.</p>
+                    </header>
 
-                <!-- Narración fijada: el núcleo se queda en pantalla y cambia con cada capa -->
-                <div class="story" data-story data-active="0">
-                    <div class="story-visual" aria-hidden="true">
-                        <svg class="story-core" viewBox="0 0 860 860">
-                            <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round">
-                                <path class="o o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
-                                <path class="o o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
-                                <path class="o o3" d="M501.1 129.3A309 309 0 0 1 501.1 730.7M358.9 730.7A309 309 0 0 1 358.9 129.3"/>
-                                <path class="o o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
+                    <ol class="orb-capas" role="list">
+                        <li class="orb-capa reveal">
+                            <svg class="orb-capa-logo nivel-1" viewBox="0 0 860 860" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round">
+                                <path class="o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
+                                <path class="o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
+                                <path class="o3" d="M501.1 129.3A309 309 0 0 1 501.1 730.7M358.9 730.7A309 309 0 0 1 358.9 129.3"/>
+                                <path class="o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
                             </g>
-                            <circle class="core" cx="430" cy="430" r="46"/>
                         </svg>
-                        <p class="story-label mono"><span>Percepción</span><span>Razonamiento</span><span>Ejecución</span></p>
-                    </div>
-
-                    <ol class="story-steps" role="list">
-                        <li class="story-step" data-story-step>
-                            <span class="mono">Capa 01</span>
+                            <span class="orb-capa-num">Capa 01</span>
                             <h3>Percepción</h3>
                             <p>Recibe lo que ingresas de tu empresa y lee los datos de tu operación en tiempo real.</p>
                         </li>
-                        <li class="story-step" data-story-step>
-                            <span class="mono">Capa 02</span>
+                        <li class="orb-capa reveal i1">
+                            <svg class="orb-capa-logo nivel-2" viewBox="0 0 860 860" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round">
+                                <path class="o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
+                                <path class="o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
+                                <path class="o3" d="M501.1 129.3A309 309 0 0 1 501.1 730.7M358.9 730.7A309 309 0 0 1 358.9 129.3"/>
+                                <path class="o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
+                            </g>
+                        </svg>
+                            <span class="orb-capa-num">Capa 02</span>
                             <h3>Razonamiento</h3>
                             <p>Interpreta esos datos sobre el contexto de tu modelo de negocio, no sobre reglas genéricas.</p>
                         </li>
-                        <li class="story-step" data-story-step>
-                            <span class="mono">Capa 03</span>
+                        <li class="orb-capa reveal i2">
+                            <svg class="orb-capa-logo nivel-3" viewBox="0 0 860 860" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round">
+                                <path class="o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
+                                <path class="o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
+                                <path class="o3" d="M501.1 129.3A309 309 0 0 1 501.1 730.7M358.9 730.7A309 309 0 0 1 358.9 129.3"/>
+                                <path class="o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
+                            </g>
+                        </svg>
+                            <span class="orb-capa-num">Capa 03</span>
                             <h3>Ejecución</h3>
                             <p>Actúa: te recuerda, organiza y atiende, con el nivel de supervisión que tú configures.</p>
                         </li>
@@ -278,49 +345,241 @@
         </section>
 
         <!-- ======================= CAPACIDADES ======================= -->
-        <section class="block block-line" aria-labelledby="caps-title">
+        <section class="orb-block" aria-labelledby="caps-title">
             <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow reveal">Capacidades</p>
-                    <h2 class="section-title reveal" id="caps-title">Aprende tu empresa.<br><span class="soft">No solo la procesa.</span></h2>
+                <header class="orb-head">
+                    <p class="orb-chip reveal"><svg aria-hidden="true"><use href="#iso"/></svg>Capacidades</p>
+                    <h2 class="orb-title reveal" id="caps-title">Aprende tu empresa. <em>No solo la procesa.</em></h2>
                 </header>
 
-                <div class="bento bento-3" data-spotlight-group>
-                    <article class="card reveal" data-spotlight>
-                        <div class="card-body">
-                            <p class="tag mono">Núcleo cognitivo</p>
-                            <h3>Un modelo único para cada organización.</h3>
-                            <p class="card-text">
-                                A diferencia de los modelos genéricos, ANA construye un grafo de conocimiento
-                                propio de tu empresa. Cada interacción lo refina y lo vuelve más preciso.
-                            </p>
-                        </div>
+                <div class="orb-bento">
+                    <article class="orb-card orb-cap reveal">
+                        <span class="orb-icono menta"><svg aria-hidden="true"><use href="#iso"/></svg></span>
+                        <p class="orb-cap-tag">Núcleo cognitivo</p>
+                        <h3>Un modelo único para cada organización.</h3>
+                        <p>
+                            A diferencia de los modelos genéricos, ANA construye un grafo de conocimiento
+                            propio de tu empresa. Cada interacción lo refina y lo vuelve más preciso.
+                        </p>
                     </article>
 
-                    <article class="card reveal i1" data-spotlight>
-                        <div class="card-body">
-                            <p class="tag mono">Integración total</p>
-                            <h3>Se conecta con todo. Sin fricción.</h3>
-                            <p class="card-text">
-                                APIs nativas para ERP, CRM, bases de datos propietarias y redes sociales.
-                                ANA no reemplaza tu stack: lo potencia, sin interrumpir tu operación.
+                    <article class="orb-card orb-cap reveal i1">
+                        <span class="orb-icono crema"><svg aria-hidden="true"><use href="#i-box"/></svg></span>
+                        <p class="orb-cap-tag">Integración total</p>
+                        <h3>Se conecta con todo. Sin fricción.</h3>
+                        <p>
+                            APIs nativas para ERP, CRM, bases de datos propietarias y redes sociales.
+                            ANA no reemplaza tu stack: lo potencia, sin interrumpir tu operación.
+                        </p>
+                        <ul class="orb-pills" role="list">
+                            <li>ERP</li><li>CRM</li><li>SQL</li><li>REST</li><li>Webhooks</li><li>Instagram</li>
+                        </ul>
+                    </article>
+
+                    <article class="orb-card orb-cap reveal i2">
+                        <span class="orb-icono durazno"><svg aria-hidden="true"><use href="#i-building"/></svg></span>
+                        <p class="orb-cap-tag">Casos de uso</p>
+                        <h3>Desde el almacén hasta la sala de juntas.</h3>
+                        <p>
+                            Logística, atención al cliente, análisis financiero y reportes ejecutivos.
+                            ANA se adapta al sector.
+                        </p>
+                        <ul class="orb-pills" role="list">
+                            <li>Retail</li><li>Salud</li><li>Manufactura</li><li>Finanzas</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= EQUIPO: FUNDADORES ======================= -->
+        <section class="orb-block" id="equipo" aria-labelledby="equipo-title">
+            <div class="container">
+                <header class="orb-head">
+                    <p class="orb-chip reveal"><svg aria-hidden="true"><use href="#i-users"/></svg>Quiénes somos</p>
+                    <h2 class="orb-title reveal" id="equipo-title">Las personas detrás de <em>ANA</em>.</h2>
+                    <p class="orb-lead reveal">
+                        Nos conocimos en 2021 en grupos de programadores y en 2023 fundamos
+                        Bytes Technology entre Colombia y Venezuela con una idea simple:
+                        que el software hecho desde aquí no tiene por qué pedir permiso para
+                        competir con el de cualquier otra parte.
+                    </p>
+                </header>
+
+                <h3 class="orb-subtitulo reveal">Fundadores</h3>
+                <div class="orb-fundadores">
+                    <article class="orb-card orb-fundador reveal">
+                        <figure class="orb-retrato menta">
+                            <img src="assets/img/equipo/fundador-1.webp" alt="Retrato de Aktham Abel, cofundador y CEO de Bytes"
+                                 width="900" height="1200" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="orb-persona">
+                            <p class="orb-rol">Cofundador · CEO</p>
+                            <h4 class="orb-nombre">Aktham Abel</h4>
+                            <p class="orb-bio">
+                                Nacido en Venezuela, es la persona que lleva a Bytes a nuevas ligas.
+                                Con su liderazgo, busca llevar los productos y la arquitectura de la
+                                empresa a los más altos estándares, en beneficio de nuestros clientes
+                                y de la sociedad.
                             </p>
-                            <ul class="chips" role="list">
-                                <li>ERP</li><li>CRM</li><li>SQL</li><li>REST</li><li>Webhooks</li><li>Instagram</li>
+                            <ul class="orb-pills" role="list">
+                                <li>Responsable</li><li>Líder</li><li>Inteligente</li>
+                            </ul>
+                            <ul class="orb-redes" role="list">
+                                <li><a href="https://www.instagram.com/aktham.abel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Aktham Abel"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+                                <li><a href="https://github.com/CodeGenius-Aktham" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Aktham Abel"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></li>
+                                <li><a href="mailto:iabelghanam@gmail.com" aria-label="Correo de Aktham Abel"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                             </ul>
                         </div>
                     </article>
 
-                    <article class="card reveal i2" data-spotlight>
-                        <div class="card-body">
-                            <p class="tag mono">Casos de uso</p>
-                            <h3>Desde el almacén hasta la sala de juntas.</h3>
-                            <p class="card-text">
-                                Logística, atención al cliente, análisis financiero y reportes ejecutivos.
-                                ANA se adapta al sector.
+                    <article class="orb-card orb-fundador reveal i1">
+                        <figure class="orb-retrato durazno">
+                            <img src="assets/img/equipo/fundador-2.webp" alt="Retrato de Juan Camilo, cofundador y CTO de Bytes"
+                                 width="900" height="1200" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="orb-persona">
+                            <p class="orb-rol">Cofundador · CTO</p>
+                            <h4 class="orb-nombre">Juan Camilo</h4>
+                            <p class="orb-bio">
+                                Investigador bogotano con un fuerte sentido de la innovación.
+                                Busca construir una frontera digital que revolucione la
+                                condición humana, modernizando la sociedad latinoamericana.
                             </p>
-                            <ul class="chips" role="list">
-                                <li>Retail</li><li>Salud</li><li>Manufactura</li><li>Finanzas</li>
+                            <ul class="orb-pills" role="list">
+                                <li>Innovador</li><li>Crítico</li><li>Revolucionario</li>
+                            </ul>
+                            <ul class="orb-redes" role="list">
+                                <li><a href="https://www.instagram.com/camilomunozb_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Juan Camilo"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+                                <li><a href="https://github.com/CamiloMunozb1" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Juan Camilo"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></li>
+                                <li><a href="mailto:camilomunozb203@gmail.com" aria-label="Correo de Juan Camilo"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Cómo nació Bytes: línea de tiempo -->
+                <div class="orb-historia">
+                    <h3 class="orb-subtitulo reveal">Cómo nació Bytes</h3>
+                    <ol class="orb-linea" role="list">
+                        <li class="orb-hito reveal">
+                            <span class="orb-anio">2021</span>
+                            <p class="orb-hito-tag">Origen</p>
+                            <h4>Nos conocimos</h4>
+                            <p>Coincidimos en grupos de programadores. Sin oficina ni plan de negocio: solo la misma obsesión por construir bien y la certeza de que juntos llegaríamos más lejos.</p>
+                        </li>
+                        <li class="orb-hito reveal i1">
+                            <span class="orb-anio">2022</span>
+                            <p class="orb-hito-tag">Primeros proyectos</p>
+                            <h4>Trabajar en conjunto</h4>
+                            <p>Empezamos a trabajar juntos liderando proyectos de páginas web y sistemas para clientes de todo el mundo. Ahí nació nuestra forma de hacer las cosas.</p>
+                        </li>
+                        <li class="orb-hito reveal i2">
+                            <span class="orb-anio">2023</span>
+                            <p class="orb-hito-tag">Fundación</p>
+                            <h4>Nace Bytes Technology</h4>
+                            <p>Buscamos formalizar nuestro trabajo y creamos una empresa. Hoy se llama Bytes Technology y conserva el mismo estándar con el que empezamos.</p>
+                        </li>
+                        <li class="orb-hito reveal">
+                            <span class="orb-anio">2024</span>
+                            <p class="orb-hito-tag">Propósito</p>
+                            <h4>Un fin en común</h4>
+                            <p>Buscamos el punto en el que nuestro trabajo cobrara sentido por un fin en común. Decidimos poner todo el proyecto detrás de una sola apuesta: ANA AI.</p>
+                        </li>
+                        <li class="orb-hito reveal i1">
+                            <span class="orb-anio">2025</span>
+                            <p class="orb-hito-tag">MVP</p>
+                            <h4>La demo de ANA</h4>
+                            <p>Creamos el MVP y la demo de ANA AI: la primera versión funcional de nuestra inteligencia artificial, lista para mostrarse y ponerse a prueba.</p>
+                        </li>
+                        <li class="orb-hito orb-hito-hoy reveal i2">
+                            <span class="orb-anio">2026</span>
+                            <p class="orb-hito-tag">Actualidad</p>
+                            <h4>Terminar y crecer</h4>
+                            <p>Estamos terminando ANA AI y haciéndola crecer. El objetivo es el mismo desde 2021: que el software hecho desde aquí compita con el de cualquier parte.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Nuestro equipo -->
+                <h3 class="orb-subtitulo reveal">Nuestro equipo</h3>
+                <div class="orb-equipo">
+                    <article class="orb-card orb-miembro reveal">
+                        <figure class="orb-retrato menta">
+                            <img src="assets/img/equipo/equipo-1.webp" alt="Retrato de Ronac Manrique, del equipo de Bytes"
+                                 width="900" height="1198" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="orb-persona">
+                            <p class="orb-rol">Centro de Comunicación · CMO</p>
+                            <h4 class="orb-nombre">Ronac Manrique</h4>
+                            <p class="orb-bio">
+                                A cargo de toda la comunicación de Bytes Technology. Con sus habilidades
+                                ha fortalecido cómo se percibe Bytes y cómo se siente realmente serlo.
+                            </p>
+                            <ul class="orb-pills" role="list"><li>Orador</li><li>Detallista</li><li>Enfoque</li></ul>
+                            <ul class="orb-redes" role="list">
+                                <li><a href="https://www.instagram.com/ronac.manrique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Ronac Manrique"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+                                <li><a href="mailto:enriquepalencia2609@gmail.com" aria-label="Correo de Ronac Manrique"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="orb-card orb-miembro reveal i1">
+                        <figure class="orb-retrato crema">
+                            <img src="assets/img/equipo/equipo-2.webp" alt="Retrato de Matthew Osorio, del equipo de Bytes"
+                                 width="900" height="1197" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="orb-persona">
+                            <p class="orb-rol">Centro Administrativo · Gerente administrativo</p>
+                            <h4 class="orb-nombre">Matthew Osorio</h4>
+                            <p class="orb-bio">
+                                Como gerente administrativo, mantiene la estructura y el orden
+                                que le permiten a Bytes crecer de forma sólida y organizada.
+                            </p>
+                            <ul class="orb-pills" role="list"><li>Director</li><li>Administrativo</li><li>Gerencia</li></ul>
+                            <ul class="orb-redes" role="list">
+                                <li><a href="https://www.instagram.com/_matt_osorio_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Matthew Osorio"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+                                <li><a href="mailto:mattosorio35@gmail.com" aria-label="Correo de Matthew Osorio"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="orb-card orb-miembro reveal i2">
+                        <figure class="orb-retrato durazno">
+                            <img src="assets/img/equipo/equipo-3.webp" alt="Retrato de Moisés Guerra, del equipo de Bytes"
+                                 width="900" height="1200" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="orb-persona">
+                            <p class="orb-rol">Ventas · SDR</p>
+                            <h4 class="orb-nombre">Moisés Guerra</h4>
+                            <p class="orb-bio">
+                                Uno de los encargados de ventas de Bytes. Ha desarrollado su propio
+                                método para impulsar el crecimiento de las ventas dentro de la empresa.
+                            </p>
+                            <ul class="orb-pills" role="list"><li>Búsqueda de oportunidades</li><li>Puntos de dolor</li><li>Ventas</li></ul>
+                            <ul class="orb-redes" role="list">
+                                <li><a href="https://www.instagram.com/moises_guerra90/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Moisés Guerra"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+                                <li><a href="mailto:moisesguerra7117@gmail.com" aria-label="Correo de Moisés Guerra"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="orb-card orb-miembro reveal">
+                        <figure class="orb-retrato menta">
+                            <img src="assets/img/equipo/equipo-4.webp" alt="Retrato de Jesús Martins, del equipo de Bytes"
+                                 width="900" height="1200" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="orb-persona">
+                            <p class="orb-rol">Ventas · SDR</p>
+                            <h4 class="orb-nombre">Jesús Martins</h4>
+                            <p class="orb-bio">
+                                Parte del equipo de ventas de Bytes. Diseñó un enfoque propio
+                                que ha impulsado el crecimiento comercial de la empresa.
+                            </p>
+                            <ul class="orb-pills" role="list"><li>Atención</li><li>Negociador</li><li>Cierre de ventas</li></ul>
+                            <ul class="orb-redes" role="list">
+                                <li><a href="https://www.instagram.com/morenjesusmanuel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Jesús Martins"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+                                <li><a href="mailto:morenomjesus206@gmail.com" aria-label="Correo de Jesús Martins"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
                             </ul>
                         </div>
                     </article>
@@ -329,28 +588,24 @@
         </section>
 
         <!-- ======================= CONTACTO ======================= -->
-        <section class="contact" id="contacto" aria-labelledby="contact-title">
-            <svg class="contact-rings" viewBox="0 0 860 860" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <path class="o o1" d="M503.4 332.6A122 122 0 0 1 503.4 527.4M356.6 527.4A122 122 0 0 1 356.6 332.6"/>
-                    <path class="o o2" d="M639.1 488.0A217 217 0 0 1 220.9 488.0M220.9 372.0A217 217 0 0 1 639.1 372.0"/>
-                    <path class="o o3" d="M501.1 129.3A309 309 0 0 1 501.1 730.7M358.9 730.7A309 309 0 0 1 358.9 129.3"/>
-                    <path class="o o4" d="M829.3 484.7A403 403 0 0 1 30.7 484.7M30.7 375.3A403 403 0 0 1 829.3 375.3"/>
-                </g>
-            </svg>
-            <div class="container contact-grid">
-                <div class="contact-copy">
-                    <p class="eyebrow reveal">Contacto</p>
-                    <h2 class="contact-title reveal" id="contact-title">Lleva a ANA<br><span class="grad">a tu empresa.</span></h2>
-                    <p class="contact-lead reveal">Solicita una demo y te mostramos cómo se integraría con tu operación.</p>
-                    <ul class="contact-direct reveal" role="list">
-                        <li><span class="mono">Correo</span><a href="mailto:contactosbytes@gmail.com">contactosbytes@gmail.com</a></li>
-                        <li><span class="mono">Instagram</span><a href="https://www.instagram.com/bytes_technology/" target="_blank" rel="noopener noreferrer">@bytes_technology</a></li>
-                        <li><span class="mono">Respuesta</span><span>En menos de 24 horas</span></li>
+        <section class="orb-block orb-contacto" id="contacto" aria-labelledby="contact-title">
+            <div class="container orb-contacto-grid">
+                <div class="orb-contacto-copy">
+                    <p class="orb-chip reveal"><svg aria-hidden="true"><use href="#i-mail"/></svg>Contacto</p>
+                    <h2 class="orb-title reveal" id="contact-title">Lleva a ANA a <em>tu empresa</em>.</h2>
+                    <p class="orb-lead reveal">Solicita una demo y te mostramos cómo se integraría con tu operación.</p>
+                    <ul class="orb-directo reveal" role="list">
+                        <li><span>Correo</span><a href="mailto:contactosbytes@gmail.com">contactosbytes@gmail.com</a></li>
+                        <li><span>Instagram</span><a href="https://www.instagram.com/bytes_technology/" target="_blank" rel="noopener noreferrer">@bytes_technology</a></li>
+                        <li><span>Respuesta</span><b>En menos de 24 horas</b></li>
                     </ul>
                 </div>
 
-                <form class="contact-form reveal" action="contacto.php" method="post" data-contact-form>
+                <form class="orb-card orb-form reveal" action="contacto.php" method="post" data-contact-form>
+                    <div class="orb-form-marca">
+                        <svg aria-hidden="true"><use href="#iso"/></svg>
+                        <div><b>Solicita tu demo</b><small>Te escribe el equipo de Bytes</small></div>
+                    </div>
                     <input type="hidden" name="_origen" value="ANA AI">
                     <!-- Trampa antispam: invisible para las personas, los bots la rellenan. -->
                     <div class="hp" aria-hidden="true">
@@ -373,10 +628,10 @@
                         <label for="c-servicio">¿Qué necesitas?</label>
                         <div class="select">
                             <select id="c-servicio" name="Servicio">
-                                    <option>Desarrollo web</option>
-                                    <option>Sistema o app a medida</option>
-                                    <option selected>ANA AI</option>
-                                    <option>Aún no lo sé</option>
+                                <option>Desarrollo web</option>
+                                <option>Sistema o app a medida</option>
+                                <option selected>ANA AI</option>
+                                <option>Aún no lo sé</option>
                             </select>
                         </div>
                     </div>
@@ -387,7 +642,7 @@
 
                     <div class="form-foot">
                         <p class="form-note">Usamos estos datos únicamente para responder a tu solicitud.</p>
-                        <button type="submit" class="btn btn-accent">Enviar solicitud <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                        <button type="submit" class="orb-btn orb-btn-noche">Enviar solicitud <svg aria-hidden="true"><use href="#arrow"/></svg></button>
                     </div>
                     <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
@@ -407,6 +662,7 @@
                 <a href="ana.html">ANA</a>
                 <a href="index.html#proceso">Proceso</a>
                 <a href="index.html#trayectoria">Trayectoria</a>
+                <a href="#equipo">Equipo</a>
                 <a href="#contacto">Contacto</a>
             </nav>
         </div>
