@@ -1,6 +1,7 @@
 <?php
 /* ============================================================
-   CONTACTO.PHP — Recibe los formularios de contacto del sitio.
+   CONTACTO.PHP — Recibe el formulario de contacto de las cuatro páginas
+   del sitio (inicio, Web, Sistemas y ANA).
 
    Sin servicios de terceros ni librerías: valida los datos, deja
    constancia en disco y envía el correo. Dos modos de envío, según
@@ -26,7 +27,7 @@ declare(strict_types=1);
 $config = [
     'destino'      => 'contactosbytes@gmail.com',
     'remitente'    => 'contactosbytes@gmail.com',
-    'nombre_sitio' => 'Bytes',
+    'nombre_sitio' => 'Bytes Technology',
     'modo'         => 'mail',   // 'mail' o 'smtp'
     'smtp' => [
         'host'       => '',
@@ -48,9 +49,9 @@ if (is_readable($rutaConfig)) {
     }
 }
 
-// Valores permitidos en el desplegable. Se comparan contra lo que llega
-// para que nadie inyecte texto arbitrario por ahí.
-const URGENCIAS = ['Inmediata (Sprint)', 'Estándar (Pro)', 'Planificación (Enterprise)'];
+// Valores permitidos en el desplegable «¿Qué necesitas?». Se comparan contra
+// lo que llega para que nadie inyecte texto arbitrario por ahí.
+const SERVICIOS = ['Desarrollo web', 'Sistema o app a medida', 'ANA AI', 'Aún no lo sé'];
 
 // ------------------------------------------------------------------
 // Utilidades
@@ -232,36 +233,31 @@ function responder(bool $ok, string $mensaje, int $estado = 200): never
         exit;
     }
 
-    // Sin JavaScript no hay dónde pintar el aviso, así que lo hacemos aquí.
+    // Sin JavaScript no hay dónde pintar el aviso, así que lo hacemos aquí,
+    // con la misma hoja de estilos del sitio (la CSP no admite estilos en línea).
     http_response_code($estado);
     header('Content-Type: text/html; charset=utf-8');
     $texto  = htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8');
     $titulo = $ok ? 'Solicitud enviada' : 'No pudimos enviarla';
-    $color  = $ok ? '#19510A' : '#c0392b';
+    $clase  = $ok ? 'is-ok' : 'is-error';
     echo <<<HTML
     <!DOCTYPE html>
     <html lang="es">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>$titulo | Bytes</title>
-        <style>
-            body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-                   background:#101820; color:#f5f5f7; text-align:center; padding:24px;
-                   font-family:"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif; }
-            h1 { font-size:clamp(1.5rem,4vw,2.2rem); margin:0 0 16px; color:$color; }
-            p  { color:#a1a1a1; line-height:1.6; margin:0 0 32px; }
-            a  { color:#f5f5f7; text-decoration:none; border:1px solid rgba(215,215,214,.25);
-                 padding:14px 28px; border-radius:14px; display:inline-block; }
-            a:hover { border-color:#19510A; color:#19510A; }
-        </style>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>$titulo | Bytes Technology</title>
+        <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="assets/css/styles.css">
     </head>
     <body>
-        <div>
-            <h1>$titulo</h1>
-            <p>$texto</p>
-            <a href="index.html">Volver al inicio</a>
-        </div>
+        <main class="notice">
+            <p class="eyebrow $clase">Contacto</p>
+            <h1 class="section-title">$titulo</h1>
+            <p class="section-lead">$texto</p>
+            <a class="btn btn-light" href="index.html">Volver al inicio</a>
+        </main>
     </body>
     </html>
     HTML;
@@ -289,7 +285,7 @@ $ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
 $nombre   = limpiar('Nombre', 100);
 $email    = limpiar('email', 150);
 $telefono = limpiar('Telefono', 40);
-$urgencia = limpiar('Urgencia', 60);
+$servicio = limpiar('Servicio', 60);
 $origen   = limpiar('_origen', 60) ?: 'Sitio web';
 $detalles = mb_substr(trim((string)($_POST['Detalles'] ?? '')), 0, 5000);
 
@@ -297,7 +293,7 @@ $errores = [];
 if (mb_strlen($nombre) < 2)                            $errores[] = 'el nombre';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL))        $errores[] = 'un correo válido';
 if (mb_strlen($detalles) < 10)                         $errores[] = 'los detalles del proyecto';
-if ($urgencia !== '' && !in_array($urgencia, URGENCIAS, true)) $urgencia = URGENCIAS[0];
+if (!in_array($servicio, SERVICIOS, true))             $servicio = '';
 
 if ($errores) {
     // «Necesitamos» vale igual en singular y en plural, así que la frase
@@ -318,13 +314,13 @@ $datos = [
     'Nombre'   => $nombre,
     'Correo'   => $email,
     'Teléfono' => $telefono !== '' ? $telefono : '(no indicado)',
-    'Urgencia' => $urgencia !== '' ? $urgencia : '(no indicada)',
+    'Servicio' => $servicio !== '' ? $servicio : '(no indicado)',
     'Origen'   => $origen,
     'Detalles' => $detalles,
 ];
 
 // --- Armado del correo ---
-$asunto = cabecera("Nueva solicitud de proyecto — $origen");
+$asunto = cabecera("Nueva solicitud — $origen");
 
 $cuerpo = "Nueva solicitud desde el sitio de {$config['nombre_sitio']}.\n\n";
 foreach ($datos as $etiqueta => $valor) {

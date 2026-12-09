@@ -1,6 +1,7 @@
-# Credenciales del formulario de contacto: nunca al repositorio.
-contacto-config.php
+.DS_Store
+node_modules/
 
-# Solicitudes guardadas y control de límite por IP.
-almacen/*.log
-almacen/*.json
+# Credenciales del correo y datos de quienes escriben por el formulario
+contacto-config.php
+almacen/solicitudes.log
+almacen/limite.json

@@ -1,17 +1,12 @@
 # ============================================================
-#  .HTACCESS — Endurecimiento de seguridad de todo el sitio.
+#  .HTACCESS — Seguridad y rendimiento de todo el sitio (Apache).
 #
 #  Cabeceras que el navegador aplica a cada respuesta, bloqueo de
 #  archivos que no deben verse desde internet y un filtro básico
 #  contra peticiones con intentos de inyección.
-#
-#  La política estricta de contenidos (CSP completa) sólo se aplica,
-#  por ahora, a la página legal: el resto de páginas aún carga
-#  Tailwind y fuentes de terceros y usa estilos inline, y una CSP
-#  global las rompería. Ver el bloque <Files "legal.html">.
 # ============================================================
 
-# Sin listado de carpetas: /CSS/ o /equipo/ no muestran su contenido.
+# Sin listado de carpetas: /assets/ no muestra su contenido.
 Options -Indexes
 
 # ------------------------------------------------------------
@@ -53,24 +48,28 @@ Options -Indexes
 </IfModule>
 
 # ------------------------------------------------------------
-# Cabeceras de seguridad (todo el sitio)
+# Cabeceras de seguridad
 # ------------------------------------------------------------
 <IfModule mod_headers.c>
+    # Política de contenidos estricta: el sitio sólo carga sus propios
+    # archivos (sin CDN, sin scripts ni estilos en línea), así que todo lo
+    # demás queda prohibido. Si algún día se añade un recurso externo, hay
+    # que autorizarlo aquí o el navegador lo bloqueará.
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+
     # El navegador no adivina tipos: un .txt nunca se ejecuta como script.
     Header always set X-Content-Type-Options "nosniff"
 
     # Nadie puede meter el sitio en un <iframe> ajeno (clickjacking).
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    Header always set X-Frame-Options "DENY"
 
     # Al salir hacia otro sitio sólo se envía el dominio, no la ruta.
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # APIs del navegador: todo cerrado salvo el micrófono, que usa ANA,
-    # y sólo para este mismo dominio.
-    Header always set Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), microphone=(self), interest-cohort=()"
+    # APIs del navegador que el sitio no usa: todas cerradas.
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
 
-    # Aísla la ventana de las que abran otros sitios (ataques tipo Spectre/tabnabbing).
+    # Aísla la ventana de las que abran otros sitios.
     Header always set Cross-Origin-Opener-Policy "same-origin"
 
     # Sólo HTTPS durante un año, cuando el sitio ya se sirve por HTTPS.
@@ -79,13 +78,20 @@ Options -Indexes
     # No anunciar versiones del servidor ni de PHP.
     Header always unset X-Powered-By
     Header unset X-Powered-By
+</IfModule>
 
-    # ---- Página legal: política de contenidos estricta ----
-    # Coincide con el <meta> de la página y añade frame-ancestors,
-    # que sólo funciona como cabecera.
-    <Files "legal.html">
-        Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-        Header always set X-Frame-Options "DENY"
-        Header always set Cross-Origin-Resource-Policy "same-origin"
-    </Files>
+# ------------------------------------------------------------
+# Rendimiento
+# ------------------------------------------------------------
+
+# Texto comprimido: HTML, CSS, JS y SVG viajan mucho más ligeros.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
+# Las tipografías no cambian nunca: el navegador las guarda un año.
+# (CSS y JS no llevan caché larga a propósito: así cada despliegue se ve al instante.)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
