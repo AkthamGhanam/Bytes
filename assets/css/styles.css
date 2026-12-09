@@ -741,38 +741,6 @@ textarea {
     opacity: 0.6;
 }
 
-.scroll-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    transition: color 0.3s;
-}
-
-.scroll-hint:hover {
-    color: var(--text);
-}
-
-.scroll-hint span {
-    position: relative;
-    width: 1px;
-    height: 34px;
-    background: var(--line-strong);
-    overflow: hidden;
-}
-
-.scroll-hint span::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    animation: drip 2.2s var(--ease-io) infinite;
-}
-
-@keyframes drip {
-    0% { transform: translateY(-100%); }
-    55%, 100% { transform: translateY(100%); }
-}
-
 /* La hoja que sube sobre la portada */
 .sheet {
     position: relative;
@@ -2686,10 +2654,6 @@ textarea {
 
     .hero-foot .mono:first-child {
         display: none;
-    }
-
-    .hero-foot {
-        justify-content: flex-end;
     }
 
     .web-visual,
