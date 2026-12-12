@@ -22,7 +22,7 @@ python -m http.server 8000
 - `index.html` — portada.
 - `web.html` — desarrollo web a medida.
 - `sistemas.html` — sistemas y apps empresariales.
-- `ana.html` — ANA AI: organización empresarial y kiosko inteligente.
+- `ana.html` — ANA AI: organización empresarial, kiosko que atiende por ti y métricas del negocio.
 - `assets/css/styles.css` — estilos; colores y tamaños de marca en `:root`.
 - `assets/js/boot.js` — marca que hay JavaScript (sin él todo el contenido se ve igual).
 - `assets/js/main.js` — navegación, animaciones de scroll, efectos de cursor y formulario.
